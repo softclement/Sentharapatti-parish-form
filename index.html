@@ -114,6 +114,10 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 .fcard .fk{display:grid;grid-template-columns:minmax(96px,38%) 1fr;gap:2px 10px;font-size:.88rem;margin:2px 0}.fcard .fk .k{color:var(--mut)}.fcard .fk .v{word-break:break-word}
 #fcm .bx{max-width:620px}#fcm label{display:block;margin-top:10px}#fcm input{width:100%}
 @media print{body.cardprint .wrap{display:none!important}body.cardprint #fcm{position:static;display:block!important;background:none;padding:0}body.cardprint #fcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0}.fcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body:not(.ctOn) #tC{display:none}
+.mth{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;margin:2px;border:1px solid var(--line)}
+.mth.paid{background:rgba(31,122,77,.18)}.mth.partial{background:rgba(184,137,43,.28)}.mth.due{background:rgba(179,38,30,.16)}.mth.adv{background:rgba(31,78,121,.18)}
+@media print{body.rcprint .wrap{display:none!important}body.rcprint #rcm{position:static;display:block!important;background:none;padding:0}body.rcprint #rcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0}.rcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body class="gateMode">
@@ -147,6 +151,7 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 <button id="tF" class="on" type="button">புதிய பதிவு</button>
 <button id="tL" type="button">என் பதிவுகள் (<span id="cnt">0</span>)</button>
 <button id="tA" type="button">நிர்வாகி</button>
+<button id="tC" type="button">💰 பங்களிப்புகள்</button>
 </div>
 
 <div id="vF">
@@ -215,6 +220,8 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 <label for="vMob">அலைபேசி எண்</label><input id="vMob" type="tel" inputmode="numeric" autocomplete="off">
 <label for="vPw">கடவுச்சொல்</label>
 <input id="vPw" type="text" autocomplete="off">
+<label for="vCt">பங்களிப்புகள் அணுகல்</label>
+<select id="vCt"></select>
 <button id="vAdd" class="p" type="button" style="width:100%;margin-top:12px">தன்னார்வலரைச் சேர்</button>
 <p class="mut">கடவுச்சொல் இங்கே ஒரு முறை மட்டுமே தெரியும்; சேர்த்த பின் தன்னார்வலரிடம் தெரிவிக்கவும். மறந்துவிட்டால் "கடவுச்சொல் மாற்று" மூலம் புதியதை அமைக்கலாம்.</p>
 </details>
@@ -281,6 +288,8 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 </div>
 </div>
 
+<div id="vC" class="hide"></div>
+
 <div id="vL" class="hide">
 <div class="card">
 <p class="mut">நீங்கள் இந்தச் சாதனத்தில் சமர்ப்பித்த பதிவுகளை இங்கே கடவுச்சொல் இல்லாமல் திருத்தலாம் அல்லது நீக்கலாம். இறந்த உறுப்பினரைக் குறிக்க, பதிவைத் திருத்தி "உறுப்பினர் நிலை" என்பதை "இறந்தவர்" என மாற்றவும்.</p>
@@ -303,6 +312,9 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 </div>
 <div id="wait" class="wait" role="alert" aria-live="assertive"><div class="bx"><div class="spin"></div><div id="waitTxt"></div></div></div>
 
+<div id="rcm" class="vfy" role="dialog" aria-modal="true"><div class="bx"><div id="rcBody"></div><div id="rcAfter" class="noprint"></div>
+<div class="noprint"><label for="rcNum">WhatsApp எண்</label><input id="rcNum" type="tel" inputmode="numeric" style="width:auto;min-width:160px"></div>
+<div class="acts noprint"><button id="rcWa" type="button" class="p">WhatsApp</button><button id="rcPrint" type="button">அச்சிடு / PDF</button><button id="rcClose" type="button">மூடு</button></div></div></div>
 <div id="fcm" class="vfy" role="dialog" aria-modal="true"><div class="bx">
 <div id="fcCard"></div>
 <div class="noprint">
@@ -318,7 +330,7 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 <div class="acts"><button id="fcPrint" type="button">அச்சிடு / PDF</button><button id="fcClose" type="button">மூடு</button></div>
 </div></div></div>
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxrrCvNvZAgJvu3rrzEZw_sdArDsKHHWCKu9IJJwIll1IwXwlnOtlcMsvsgCBMFh_oFmQ/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyKYCMPdSyP4c3ETLxaGQ1iJb2ZDgXqYCmP3ztRomLNF3ljXjarDKIjAlR4V6I5AirDzw/exec";
 var F=[["name","முழு பெயர்","text"],["gender","பாலினம்","sel",["ஆண்","பெண்","மற்றவை"]],["rel","குடும்பத் தலைவருடன் உறவு முறை","combo"],["status","உறுப்பினர் நிலை","sel",["உயிருடன்","இறந்தவர்"]],["dDate","இறந்த தேதி","date"],["dob","பிறந்த தேதி","date"],["pob","பிறந்த இடம்","text"],["bDate","திருமுழுக்கு பெற்ற தேதி","date"],["bPlace","திருமுழுக்கு பெற்ற பங்கு / இடம்","text"],["cDate","புது நன்மை பெற்ற தேதி","date"],["cPlace","புது நன்மை பெற்ற பங்கு / இடம்","text"],["kDate","உறுதி பூசுதல் பெற்ற தேதி","date"],["kPlace","உறுதி பூசுதல் பெற்ற பங்கு / இடம்","text"],["marital","திருமண நிலை","sel",["திருமணமாகாதவர்","திருமணமானவர்","விதவை / மனைவியை இழந்தவர்","துறவறம்"]],["mDate","திருமண / துறவற தேதி","date"],["mPlace","திருமணம் / துறவற இடம்","text"]];
 var REL=[["Mother","அம்மா"],["Father","அப்பா"],["Brother","சகோதரன்"],["Sister","சகோதரி"],["Son","மகன்"],["Daughter","மகள்"],["Husband","கணவர்"],["Wife","மனைவி"],["Grandfather","தாத்தா"],["Grandmother","பாட்டி"],["Grandson","பேரன்"],["Granddaughter","பேத்தி"],["Father-in-law","மாமனார்"],["Mother-in-law","மாமியார்"],["Brother-in-law","மைத்துனர்"],["Sister-in-law","மைத்துனி"]];
 function fillRel(){$("relList").innerHTML=REL.map(function(r){return'<option value="'+r[0]+'" label="'+(LANG==="en"?r[0]:r[1])+'"></option>'}).join("")}
@@ -350,6 +362,17 @@ function errText(j){var e=j&&j.error;
   if(e==="anbexists")return"இந்தப் பெயரில் அன்பியம் ஏற்கனவே உள்ளது.";
   if(e==="inuse")return"இந்தப் பதிவு ஏற்கனவே செயலில் உள்ளது.";
   if(e==="duplicate")return"இரட்டைப் பதிவு என்பதால் சேமிக்கப்படவில்லை. விவரங்களைச் சரிபார்க்கவும்.";
+  if(e==="forbidden")return TX("இந்தப் பகுதிக்கு உங்களுக்கு அனுமதி இல்லை.","You do not have permission for this section.");
+  if(e==="fund")return TX("நிதி தேர்வு செய்யப்படவில்லை அல்லது செயலில் இல்லை.","The fund is not selected or is closed.");
+  if(e==="fundexists")return TX("இந்தப் பெயரில் நிதி ஏற்கனவே உள்ளது.","A fund with this name already exists.");
+  if(e==="amount")return TX("தொகை சரியாக இல்லை.","The amount is not valid.");
+  if(e==="date")return TX("தேதி சரியாக இல்லை (எதிர்காலத் தேதி அல்லது மிகப் பழைய தேதி இருக்கக்கூடாது).","The date is not valid (it cannot be in the future or too old).");
+  if(e==="ref")return TX("UPI பரிவர்த்தனை எண் அல்லது காசோலை எண் தேவை (சரியான வடிவில்).","A valid UPI transaction number or cheque number is required.");
+  if(e==="mode"||e==="type")return TX("செலுத்தும் முறை சரியாக இல்லை.","The payment mode is not valid.");
+  if(e==="donor")return TX("நன்கொடையாளர் பெயரை உள்ளிடவும்.","Enter the donor name.");
+  if(e==="reason")return TX("ரத்து செய்வதற்கான காரணம் தேவை (குறைந்தது 5 எழுத்துகள்).","A reason is required to cancel (at least 5 characters).");
+  if(e==="already")return TX("இந்த ரசீது ஏற்கனவே ரத்து செய்யப்பட்டுள்ளது.","This receipt has already been cancelled.");
+  if(e==="month")return TX("மாதம் சரியாக இல்லை. 'நிறுத்தப்பட்டது' எனில் முடிவு மாதம் தேவை.","The month is not valid. A 'Stopped' family needs an end month.");
   if(e==="key")return"சர்வர் ஸ்கிரிப்ட் பழைய பதிப்பில் உள்ளது. Apps Script-இல் Deploy → Manage deployments → New version செய்யவும்.";
   if(e==="server")return"சர்வரில் பிழை ஏற்பட்டது. Apps Script-இல் Executions பகுதியைப் பார்க்கவும்.";
   return"இணைப்புப் பிழை. சரிபார்த்து மீண்டும் முயலவும்."}
@@ -567,7 +590,7 @@ async function adminLogin(){
   $("alogin").disabled=true;aMsg("");
   var j=await call({action:"adminLogin",admin:pw,device:UA});   /* the server writes this attempt to the login history */
   $("alogin").disabled=false;
-  if(j&&j.ok){adminPw=pw;fams=[];famsFresh=false;$("apw").value="";$("aq").value="";$("aVer").value="";$("aAnbF").value="";$("aLock").classList.add("hide");$("aBody").classList.remove("hide");applyPage(j);loadAnbAdmin();sub("E")}
+  if(j&&j.ok){adminPw=pw;ctAccess();fams=[];famsFresh=false;$("apw").value="";$("aq").value="";$("aVer").value="";$("aAnbF").value="";$("aLock").classList.add("hide");$("aBody").classList.remove("hide");applyPage(j);loadAnbAdmin();sub("E")}
   else aMsg(errText(j),"bad");
 }
 async function loadPage(off){   /* ONE page (10 families) from the server */
@@ -582,7 +605,7 @@ async function loadAllFams(){   /* everything - only the dashboard / CSV need th
   aMsg(errText(j),"bad");return false;
 }
 async function refreshAdmin(){famsFresh=false;await loadPage(PG.off)}
-function adminLogout(){adminPw="";fams=[];pageFams=[];famsFresh=false;pageStale=false;PG.off=0;PG.total=0;VOLS=[];LOGS=[];BIN=[];ANBA=[];ANBO=[];ANBS=[];fillAnb("");dashAnb="";sub("E");$("aBody").classList.add("hide");$("aLock").classList.remove("hide");$("alist").innerHTML="";aMsg("");showGate("")}
+function adminLogout(){adminPw="";ctAccess();CT.fam=null;fams=[];pageFams=[];famsFresh=false;pageStale=false;PG.off=0;PG.total=0;VOLS=[];LOGS=[];BIN=[];ANBA=[];ANBO=[];ANBS=[];fillAnb("");dashAnb="";sub("E");$("aBody").classList.add("hide");$("aLock").classList.remove("hide");$("alist").innerHTML="";aMsg("");showGate("")}
 function verBadge(f){var v=f.ver==="Verified";return'<span class="vbadge '+(v?'on':'pend')+'">'+(v?"சரிபார்க்கப்பட்டது":"சரிபார்ப்பு நிலுவை")+'</span>'}
 function renderAdmin(){
   var c=PG.counts;
@@ -657,7 +680,7 @@ function dlCsv(out,name){
   document.body.appendChild(l);l.click();l.remove();
 }
 function rowsCsv(head,rows,name){dlCsv([head.map(tx).map(csvCell).join(",")].concat(rows.map(function(r){return r.map(csvCell).join(",")})),name)}
-function tab(n){["F","L","A"].forEach(function(k){$("v"+k).classList.toggle("hide",k!==n);$("t"+k).classList.toggle("on",k===n)});if(typeof updWide==="function")updWide()}
+function tab(n){["F","L","A","C"].forEach(function(k){$("v"+k).classList.toggle("hide",k!==n);$("t"+k).classList.toggle("on",k===n)});if(typeof updWide==="function")updWide()}
 
 $("addM").onclick=addMember;$("send").onclick=submit;
 $("tF").onclick=function(){if(editMode)resetForm();tab("F")};
@@ -1046,7 +1069,7 @@ function showGate(t,c){
   $("gPw").value="";gm(t||"",c);
 }
 function enterApp(v){
-  VOL=v;SESSION=v.token;
+  VOL=v;SESSION=v.token;ctAccess();
   try{sessionStorage.setItem(SK,JSON.stringify(v))}catch(e){}
   $("gate").classList.add("hide");$("app").classList.remove("hide");setMode("vol");gateMode(false);
   $("whoName").textContent=v.name+" · "+v.mobile;$("whoBar").classList.remove("hide");gm("");
@@ -1054,7 +1077,7 @@ function enterApp(v){
   if(!hashDone){hashDone=true;openFromHash()}
 }
 function volLogout(why){
-  SESSION="";VOL=null;try{sessionStorage.removeItem(SK)}catch(e){}
+  SESSION="";VOL=null;ctAccess();CT.fam=null;try{sessionStorage.removeItem(SK)}catch(e){}
   showGate(why==="session"?errText({error:"session"}):"",why==="session"?"bad":"ok");
 }
 async function volLogin(){
@@ -1064,7 +1087,7 @@ async function volLogin(){
   $("gLogin").disabled=true;gm("");
   var j=await call({action:"login",mobile:mob,password:pw,device:(navigator.userAgent||"").slice(0,120)});
   $("gLogin").disabled=false;
-  if(j&&j.ok){$("gPw").value="";enterApp({token:j.token,name:j.name,mobile:j.mobile})}
+  if(j&&j.ok){$("gPw").value="";enterApp({token:j.token,name:j.name,mobile:j.mobile,contrib:j.contrib})}
   else gm(j&&j.error==="auth"?"அலைபேசி எண் அல்லது கடவுச்சொல் தவறு.":errText(j),"bad");
 }
 function enterAdmin(){
@@ -1075,7 +1098,7 @@ async function boot(){
   if(!v||!v.token)return;
   SESSION=v.token;gm("சரிபார்க்கிறது…","ok");
   var j=await call({action:"check"});
-  if(j&&j.ok){v.name=j.name;v.mobile=j.mobile;enterApp(v)}
+  if(j&&j.ok){v.name=j.name;v.mobile=j.mobile;v.contrib=j.contrib;enterApp(v)}
   else if(SESSION){SESSION="";try{sessionStorage.removeItem(SK)}catch(e){}gm(j&&j.error==="network"?errText(j):"","bad")}
 }
 $("gLogin").onclick=volLogin;
@@ -1113,7 +1136,7 @@ function renderVols(){
   $("vList").innerHTML=VOLS.length?VOLS.map(function(v){
     return'<div class="list-item"><b>'+esc(v.name)+'</b><span class="mut">'+esc(v.mobile)+' · <span class="vbadge '+(v.active?'on':'off')+'">'+(v.active?'செயலில்':'செயலிழந்தது')+'</span> · கடைசி உள்நுழைவு: '+esc(v.last||"—")+' · சேகரித்த பதிவுகள்: '+(v.records||0)+'</span>'+
       '<button type="button" data-vact="toggle" data-m="'+esc(v.mobile)+'" style="'+BS+'">'+(v.active?'செயலிழக்கச் செய்':'செயல்படுத்து')+'</button>'+
-      '<button type="button" data-vact="pw" data-m="'+esc(v.mobile)+'" style="'+BS+'">கடவுச்சொல் மாற்று</button></div>';
+      '<button type="button" data-vact="pw" data-m="'+esc(v.mobile)+'" style="'+BS+'">கடவுச்சொல் மாற்று</button><div class="mut" style="margin-top:6px"><span>'+TX("பங்களிப்புகள் அணுகல்","Contributions access")+'</span> <select data-vct="'+esc(v.mobile)+'" style="width:auto">'+ctOpts(v.contrib)+'</select></div></div>';
   }).join(""):'<p class="mut">இன்னும் தன்னார்வலர்கள் இல்லை.</p>';
 }
 function renderLogs(){
@@ -1124,7 +1147,7 @@ async function addVol(){
   if(n.length<2||m.replace(/\D/g,"").length<10){vm("பெயரையும் 10 இலக்க அலைபேசி எண்ணையும் உள்ளிடவும்.","bad");return}
   if(!p){vm("கடவுச்சொல்லை உள்ளிடவும்.","bad");return}
   $("vAdd").disabled=true;
-  var j=await call({action:"volSave",admin:adminPw,name:n,mobile:m,password:p});
+  var j=await call({action:"volSave",admin:adminPw,name:n,mobile:m,password:p,contrib:$("vCt").value});
   $("vAdd").disabled=false;
   if(j&&j.ok){vm("தன்னார்வலர் சேர்க்கப்பட்டார். அலைபேசி: "+m.replace(/\D/g,"").slice(-10)+" · கடவுச்சொல்: "+p+" (இதை அவரிடம் தெரிவிக்கவும்)","ok");["vName","vMob","vPw"].forEach(function(i){$(i).value=""});loadVols()}
   else vm(errText(j),"bad");
@@ -1595,6 +1618,377 @@ function getLoc(){
 }
 function openLoc(){var v=$("loc").value.trim();if(/^https?:\/\//i.test(v))window.open(v,"_blank","noopener");else $("locMsg").textContent="முதலில் இருப்பிடத்தைப் பதிவு செய்யவும் அல்லது இணைப்பை ஒட்டவும்."}
 $("locBtn").onclick=getLoc;$("locOpen").onclick=openLoc;
+
+/* ================= CONTRIBUTIONS: subscriptions, funds, receipts, reports ================= */
+var TS={};
+function TX(ta,en){if(!TS[ta]){TS[ta]=1;if(!Object.prototype.hasOwnProperty.call(EX,ta))EX[ta]=en}return ta}                 /* whole-text translation */
+function TXP(ta,en){if(!TS[ta]){TS[ta]=1;PH.push([ta,en]);PH.sort(function(a,b){return b[0].length-a[0].length})}return ta}   /* phrase inside a longer text */
+var CT={init:null,cur:"R",req:"",fam:null,donor:false,plan:"",rp:"summary",built:false,lvl:0,find:{q:"",off:0},mine:{off:0},rpOff:0,rc:null};
+function ctLvl(){return adminPw?3:(VOL&&VOL.contrib?({Manager:2,Entry:1}[VOL.contrib]||0):0)}
+function ctAccess(){var l=ctLvl();document.body.classList.toggle("ctOn",l>0);if(l!==CT.lvl){CT.lvl=l;CT.init=null}if(!l&&!$("vC").classList.contains("hide"))tab(VOL?"F":"A")}
+function ctCall(a,x){var p=Object.assign({action:a},x||{});if(adminPw)p.admin=adminPw;return call(p)}
+function ctm(t,c){msgBox("ctMsg",t,c);if(t)window.scrollTo(0,0)}
+function inr(n){return"₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function ymL(s){var m=/^(\d{4})-(\d{2})$/.exec(s||"");return m?MON[+m[2]-1]+" "+m[1]:(s||"—")}
+function dmy(s){var d=pd(String(s||"").slice(0,10));return d?fd(d):(s||"")}
+function dmyT(s){s=String(s||"");return dmy(s.slice(0,10))+(s.length>10?" "+s.slice(11,16):"")}
+function ctDay(back){var d=today0();d.setDate(d.getDate()-(back||0));return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function regFunds(list){(list||[]).forEach(function(f){if(f.en)EX[f.name]=f.en})}
+function modeL(m){return m==="Cash"?TX("ரொக்கம்","Cash"):(m==="Cheque"?TX("காசோலை","Cheque"):"UPI")}
+function whatL(p){return p.type==="Subscription"?TX("சந்தா","Subscription"):(p.fund||"")}
+function inWords(n){
+  var a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],b=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?" "+a[x%10]:"")}
+  function three(x){return(x>=100?a[Math.floor(x/100)]+" Hundred"+(x%100?" ":""):"")+(x%100?two(x%100):"")}
+  var r=Math.floor(n),p=Math.round((n-r)*100),o=[],cr=Math.floor(r/10000000),la=Math.floor(r/100000)%100,th=Math.floor(r/1000)%100,h=r%1000;
+  if(cr)o.push(three(cr)+" Crore");if(la)o.push(two(la)+" Lakh");if(th)o.push(two(th)+" Thousand");if(h)o.push(three(h));
+  return"Rupees "+(o.length?o.join(" "):"Zero")+(p?" and "+two(p)+" Paise":"")+" Only";
+}
+function kpi(v,l){return'<div class="kpi"><b style="font-size:1.05rem">'+esc(v)+'</b><div class="mut">'+l+'</div></div>'}
+function ctTbl(head,rows,num){
+  return'<div class="wide"><table class="dt"><thead><tr>'+head.map(function(h){return'<th>'+h+'</th>'}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){return'<tr>'+r.map(function(c,i){return'<td'+(num&&num.indexOf(i)>-1?' style="text-align:right;white-space:nowrap"':'')+'>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>';
+}
+function pgH(act,off,limit,total){
+  if(total<=limit)return"";
+  return'<div class="pager noprint"><button type="button" class="sm" data-ct="'+act+'prev"'+(off<=0?' disabled':'')+'>'+TX("← முந்தைய 10","← Previous 10")+'</button><span class="mut">'+(off+1)+'–'+Math.min(off+limit,total)+' / '+total+'</span><button type="button" class="sm" data-ct="'+act+'next"'+(off+limit>=total?' disabled':'')+'>'+TX("அடுத்த 10 →","Next 10 →")+'</button></div>';
+}
+function ptm(t,c){msgBox("ptMsg",t,c)}
+
+/* ---------- screen skeleton (built once) ---------- */
+function ctBuild(){
+  if(CT.built)return;CT.built=true;
+  var nf='style="width:auto"';
+  $("vC").innerHTML=
+  '<div class="tabs noprint" id="ctTabs" style="flex-wrap:wrap">'+
+    '<button type="button" id="ctbR" class="on" data-ct="tab" data-v="R">'+TX("பணம் பெறு","Receive payment")+'</button>'+
+    '<button type="button" id="ctbM" data-ct="tab" data-v="M">'+TX("என் வசூல்","My collection")+'</button>'+
+    '<button type="button" id="ctbP" data-ct="tab" data-v="P">'+TX("அறிக்கைகள்","Reports")+'</button>'+
+    '<button type="button" id="ctbF" data-ct="tab" data-v="F">'+TX("நிதிகள்","Funds")+'</button>'+
+    '<button type="button" id="ctbS" data-ct="tab" data-v="S">'+TX("சந்தா அமைப்பு","Subscription settings")+'</button></div>'+
+  '<div id="ctMsg"></div>'+
+  '<div id="ctR"><div class="card" id="ctSearch"><div class="hd"><h2>'+TX("குடும்பத்தைத் தேடுக","Find a family")+'</h2><button type="button" class="sm" data-ct="donor">'+TX("+ பட்டியலில் இல்லாதவர் (நிதி மட்டும்)","+ Not in the family list (fund only)")+'</button></div>'+
+    '<div class="tools"><input id="ctQ" type="text" autocomplete="off" placeholder="'+TX("பெயர் / எண் / அன்பியம் மூலம் தேடுக (குறைந்தது 2 எழுத்துகள்)","Search by name / number / Anbiyam (at least 2 characters)")+'" style="flex:1 1 200px"><button type="button" class="sm" data-ct="find">'+TX("தேடு","Search")+'</button></div>'+
+    '<div id="ctRes"></div><div id="ctPg"></div></div><div id="ctFam" class="hide"></div></div>'+
+  '<div id="ctM" class="hide"><div class="card"><h2>'+TX("என் வசூல்","My collection")+'</h2><div class="tools"><label style="margin:0">'+TX("முதல்","From")+'</label><input type="date" id="mnFrom" '+nf+'><label style="margin:0">'+TX("வரை","To")+'</label><input type="date" id="mnTo" '+nf+'><button type="button" class="sm" data-ct="mine">'+TX("காட்டு","Show")+'</button></div></div><div id="mnBody"></div></div>'+
+  '<div id="ctP" class="hide"><div class="card"><h2>'+TX("அறிக்கைகள்","Reports")+'</h2>'+
+    '<div class="tabs noprint" id="rpTabs" style="flex-wrap:wrap">'+[["summary","சுருக்கம்","Summary"],["dues","சந்தா நிலுவை","Subscription dues"],["funds","நிதிகள்","Funds"],["payments","அனைத்து ரசீதுகள்","All receipts"],["cancelled","ரத்து செய்யப்பட்டவை","Cancelled"]].map(function(x,i){return'<button type="button"'+(i?'':' class="on"')+' data-ct="rp" data-v="'+x[0]+'">'+TX(x[1],x[2])+'</button>'}).join("")+'</div>'+
+    '<div class="tools noprint" id="rpFil">'+
+      '<span data-for="summary payments cancelled"><label style="margin:0">'+TX("முதல்","From")+'</label> <input type="date" id="rpFrom" '+nf+'></span>'+
+      '<span data-for="summary payments cancelled"><label style="margin:0">'+TX("வரை","To")+'</label> <input type="date" id="rpTo" '+nf+'></span>'+
+      '<span data-for="summary payments"><select id="rpMode" style="width:auto"><option value="">'+TX("எல்லா முறைகளும்","All modes")+'</option><option value="Cash">'+TX("ரொக்கம்","Cash")+'</option><option value="UPI">UPI</option><option value="Cheque">'+TX("காசோலை","Cheque")+'</option></select></span>'+
+      '<span data-for="summary payments"><select id="rpType" style="width:auto"></select></span>'+
+      '<span data-for="dues payments"><select id="rpAnb" style="width:auto"></select></span>'+
+      '<span data-for="dues payments cancelled"><input type="text" id="rpQ" autocomplete="off" style="width:auto;min-width:150px" placeholder="'+TX("பெயர் / ரசீது எண்","Name / receipt no.")+'"></span>'+
+      '<span data-for="dues"><select id="rpOwe" style="width:auto"><option value="owing">'+TX("நிலுவை உள்ளவர்கள் மட்டும்","Only families that owe")+'</option><option value="all">'+TX("எல்லாக் குடும்பங்களும்","All families")+'</option></select></span>'+
+      '<button type="button" class="sm" data-ct="rpgo">'+TX("காட்டு","Show")+'</button><span data-for="dues payments cancelled"><button type="button" class="sm" data-ct="rpcsv">'+TX("CSV பதிவிறக்கம்","CSV download")+'</button></span></div></div><div id="rpBody"></div></div>'+
+  '<div id="ctF" class="hide"></div><div id="ctS" class="hide"></div>';
+  $("mnFrom").value=$("mnTo").value=ctDay(0);$("rpFrom").value=ctDay(30);$("rpTo").value=ctDay(0);
+}
+async function ctOpen(){
+  ctBuild();
+  var j=await ctCall("ctInit");
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  CT.init=j;CT.lvl=j.level;regFunds(j.allFunds&&j.allFunds.length?j.allFunds:j.funds);
+  $("ctbP").classList.toggle("hide",j.level<2);$("ctbF").classList.toggle("hide",j.level<3);$("ctbS").classList.toggle("hide",j.level<3);
+  var so=[TX("எல்லா நிதிகள் / சந்தா","All funds / subscription"),""];   /* report filters that depend on the funds */
+  $("rpType").innerHTML='<option value="">'+so[0]+'</option><option value="Subscription">'+TX("சந்தா மட்டும்","Subscription only")+'</option><option value="Fund">'+TX("நிதிகள் (எல்லாம்)","All funds")+'</option>'+(j.allFunds&&j.allFunds.length?j.allFunds:j.funds).map(function(f){return'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>'}).join("");
+  var al=(adminPw&&ANBA.length?ANBA:ANBS);
+  $("rpAnb").innerHTML='<option value="">'+TX("எல்லா அன்பியங்களும்","All Anbiyams")+'</option>'+al.map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>'}).join("");
+  ctSub(CT.cur&&!$("ctb"+CT.cur).classList.contains("hide")?CT.cur:"R");
+}
+function ctSub(n){
+  CT.cur=n;["R","M","P","F","S"].forEach(function(k){$("ct"+k).classList.toggle("hide",k!==n);$("ctb"+k).classList.toggle("on",k===n)});
+  ctm("");
+  if(n==="M")ctMine(0);else if(n==="P")rpShow();else if(n==="F")ctFunds();else if(n==="S")ctSettingsUI();
+}
+
+/* ---------- receipt window ---------- */
+function ctRcHtml(r,parish){
+  var what=r.type==="Subscription"?TX("சந்தா","Subscription")+(r.plan?" · "+r.plan:""):esc(r.fund);
+  function kv(k,v){return'<div class="fk"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>'}
+  return'<div class="fcard rcard"><div class="fch"><div class="fct">'+esc(parish||document.querySelector("h1").textContent)+'</div><div class="fcs">'+TX("ரசீது","RECEIPT")+' · '+esc(r.rec)+'</div></div><div style="padding:12px 14px">'+
+    (r.st==="Cancelled"?'<div class="msg bad" style="margin:0 0 8px">'+TX("ரத்து செய்யப்பட்டது","CANCELLED")+' · '+esc(r.cr)+'</div>':'')+
+    kv(TX("தேதி","Date"),esc(dmy(r.date)))+
+    kv(TX("பெறப்பட்டது","Received from"),esc(r.payer)+(r.anb?'<br><span class="mut">'+esc(r.anb)+'</span>':''))+
+    kv(TX("எதற்காக","For"),what)+
+    kv(TX("தொகை","Amount"),'<b>'+inr(r.amt)+'</b><br><span class="mut">'+esc(inWords(r.amt))+'</span>')+
+    kv(TX("செலுத்தும் முறை","Mode"),modeL(r.mode)+(r.ref?'<br><span class="mut">'+esc(r.ref)+'</span>':''))+
+    (r.note&&r.type==="Fund"?kv(TX("குறிப்பு","Note"),esc(r.note)):'')+
+    kv(TX("பெற்றவர்","Received by"),esc(r.by))+'</div></div>';
+}
+function ctShowRc(r,phone,after){
+  CT.rc={r:r,phone:phone||""};
+  $("rcBody").innerHTML=ctRcHtml(r,CT.init&&CT.init.settings.parishName);
+  $("rcAfter").innerHTML=after||"";$("rcNum").value=phone||"";
+  $("rcWa").classList.toggle("hide",r.st==="Cancelled");
+  $("rcm").classList.add("on");$("rcClose").focus();
+}
+function ctRcClose(){$("rcm").classList.remove("on");CT.rc=null;ctRefresh()}
+function ctRcWa(){
+  var r=CT.rc&&CT.rc.r;if(!r)return;
+  var msg=(CT.init.settings.parishName||document.querySelector("h1").textContent)+"\nரசீது / Receipt "+r.rec+"\n"+r.payer+"\n"+inr(r.amt)+" ("+(r.type==="Subscription"?"Subscription":r.fund)+") · "+r.mode+" · "+dmy(r.date)+"\nநன்றி / Thank you";
+  window.open(waUrl(intlNum($("rcNum").value),msg),"_blank","noopener");
+}
+function ctRcPrint(){document.body.classList.add("rcprint");window.print();setTimeout(function(){document.body.classList.remove("rcprint")},500)}
+async function ctReceipt(rec){
+  var j=await ctCall("ctReceipt",{receipt:rec});
+  if(j&&j.ok){if(CT.init)CT.init.settings.parishName=j.parish||CT.init.settings.parishName;ctShowRc(j.receipt,j.phone,"")}else ctm(errText(j),"bad");
+}
+async function ctCancel(rec){
+  var r=prompt(TX("ரத்து செய்வதற்கான காரணத்தை உள்ளிடவும் (குறைந்தது 5 எழுத்துகள்):","Enter the reason for cancelling (at least 5 characters):"));
+  if(r==null)return;r=r.trim();
+  if(r.length<5){ctm(errText({error:"reason"}),"bad");return}
+  if(!confirm(TX("இந்த ரசீது ரத்து செய்யப்படும். பதிவு அழிக்கப்படாது; ரத்து செய்யப்பட்டதாகக் குறிக்கப்படும். தொடரவா?","This receipt will be cancelled. The entry is not deleted - it is marked as cancelled. Continue?")))return;
+  var j=await ctCall("ctCancel",{receipt:rec,reason:r});
+  if(j&&j.ok){ctRefresh();ctm(TX("ரசீது ரத்து செய்யப்பட்டது.","Receipt cancelled."),"ok")}else ctm(errText(j),"bad");
+}
+function ctRefresh(){
+  if(CT.cur==="R"&&CT.fam&&CT.fam.family)ctOpenFam(CT.fam.family.id);
+  else if(CT.cur==="M")ctMine(CT.mine.off);else if(CT.cur==="P")rpLoad(CT.rpOff);
+}
+function ctPayItems(rows,canCancel){
+  return rows.length?rows.map(function(p){
+    var x=p.st==="Cancelled";
+    return'<div class="list-item"><b'+(x?' style="text-decoration:line-through;opacity:.7"':'')+'>'+esc(p.rec)+' · '+inr(p.amt)+'</b><span class="mut">'+esc(dmy(p.date))+' · '+whatL(p)+(p.payer&&!p.fam?' · '+esc(p.payer):'')+' · '+modeL(p.mode)+(p.ref?' · '+esc(p.ref):'')+' · '+esc(p.by)+'</span>'+
+      (x?'<div class="mut" style="color:var(--err)">'+TX("ரத்து செய்யப்பட்டது","Cancelled")+' · '+esc(p.cr)+' · '+esc(p.cb)+' · '+esc(dmyT(p.ca))+'</div>':'')+
+      '<button type="button" data-ct="rcpt" data-id="'+esc(p.rec)+'" style="'+BS+'">'+TX("ரசீது","Receipt")+'</button>'+
+      (canCancel&&!x?'<button type="button" data-ct="cancel" data-id="'+esc(p.rec)+'" style="'+BS+'">'+TX("ரத்து செய்","Cancel receipt")+'</button>':'')+'</div>';
+  }).join(""):'<p class="mut">'+TX("பதிவுகள் இல்லை.","No entries.")+'</p>';
+}
+
+/* ---------- receive payment ---------- */
+async function ctFind(off){
+  var q=$("ctQ").value.trim();CT.find={q:q,off:off||0};
+  if(q.length<2){$("ctRes").innerHTML='<p class="mut">'+TX("தேடுவதற்கு குறைந்தது 2 எழுத்துகளை உள்ளிடவும்.","Enter at least 2 characters to search.")+'</p>';$("ctPg").innerHTML="";return}
+  var j=await ctCall("ctFind",{q:q,off:CT.find.off});
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  $("ctRes").innerHTML=j.rows.length?j.rows.map(function(f){return'<div class="list-item"><b>'+esc(f.head)+'</b><span class="mut">'+esc(f.anbiyam)+' · '+esc(f.phone)+(f.addr?' · '+esc(f.addr):'')+'</span><button type="button" data-ct="fam" data-id="'+esc(f.id)+'" style="'+BS+'">'+TX("பணம் பெறு / விவரம்","Receive payment / details")+'</button></div>'}).join(""):'<p class="mut">'+TX("பொருந்தும் குடும்பம் இல்லை.","No matching family.")+'</p>';
+  $("ctPg").innerHTML=pgH("f",j.off,j.limit,j.total);
+}
+async function ctOpenFam(id){
+  var j=await ctCall("ctFamily",{id:id});
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  var same=CT.fam&&CT.fam.family&&CT.fam.family.id===id;
+  CT.fam=j;CT.donor=false;if(!same||!CT.req)CT.req=newToken();CT.plan="";
+  $("ctSearch").classList.add("hide");$("ctFam").classList.remove("hide");ctDrawFam();
+}
+function ctOpenDonor(){
+  CT.fam={family:null,sub:null,payments:[]};CT.donor=true;CT.req=newToken();CT.plan="";
+  $("ctSearch").classList.add("hide");$("ctFam").classList.remove("hide");ctDrawFam();
+}
+function ctBack(){CT.fam=null;CT.donor=false;$("ctFam").classList.add("hide");$("ctSearch").classList.remove("hide")}
+function ctSubCard(s){
+  var h='<div class="card"><h2>'+TX("சந்தா நிலை","Subscription status")+'</h2>';
+  if(!s.configured)return h+'<p class="msg bad">'+TX("சந்தா தொடக்க மாதம் அமைக்கப்படவில்லை. நிர்வாகி 'சந்தா அமைப்பு' பகுதியில் அமைக்க வேண்டும்.","The subscription start month is not set. The admin must set it under 'Subscription settings'.")+'</p></div>';
+  var b=s.balance;
+  h+='<div class="kpis">'+kpi(inr(s.rate),TX("மாதச் சந்தா","Monthly amount"))+kpi(inr(s.due),TX("இதுவரை செலுத்த வேண்டியது","Due so far"))+kpi(inr(s.paid),TX("செலுத்தியது","Paid"))+
+     kpi(inr(Math.abs(b)),b>0.004?TX("நிலுவைத் தொகை","Outstanding"):(b<-0.004?TX("முன்பணம் (மீதம்)","Advance (credit)"):TX("நிலுவை இல்லை","Nothing due")))+'</div>';
+  if(s.status!=="Active")h+='<p class="mut">'+TX("நிலை","Status")+' · '+(s.status==="Exempt"?TX("விலக்கு","Exempt"):TX("நிறுத்தப்பட்டது","Stopped"))+'</p>';
+  h+='<div class="fk2"><div class="hb"><span class="l">'+TX("தொடக்க மாதம்","Start month")+'</span><span></span><span class="n">'+esc(ymL(s.start))+'</span></div>'+
+     '<div class="hb"><span class="l">'+TX("எதுவரை செலுத்தப்பட்டுள்ளது","Paid up to")+'</span><span></span><span class="n">'+esc(ymL(s.paidUpTo))+'</span></div>'+
+     '<div class="hb"><span class="l">'+TX("அடுத்த நிலுவை மாதம்","Next due month")+'</span><span></span><span class="n">'+esc(ymL(s.nextDue))+'</span></div>'+
+     '<div class="hb"><span class="l">'+TX("நிலுவை மாதங்கள்","Months owing")+'</span><span></span><span class="n">'+s.owing+'</span></div>'+
+     (s.advMonths?'<div class="hb"><span class="l">'+TX("முன்பணம் (மாதங்கள்)","Advance (months)")+'</span><span></span><span class="n">'+s.advMonths+' · '+esc(ymL(s.advUntil))+'</span></div>':'')+'</div>';
+  var chips=(s.months||[]).slice(-24).map(function(m){
+    var c={paid:"paid",partial:"partial",due:"due",adv:"adv",advpart:"adv",free:"paid"}[m.st],sym={paid:"✔",partial:"◐",due:"✗",adv:"⏩",advpart:"◐",free:"–"}[m.st];
+    return'<span class="mth '+c+'" title="'+esc(inr(m.paid)+" / "+inr(m.rate))+'">'+esc(ymL(m.ym))+' '+sym+'</span>';
+  }).join("");
+  return h+'<details><summary>'+TX("மாதவாரி நிலை","Month-wise status")+'</summary><div>'+chips+'</div><div class="mut">'+TX("✔ செலுத்தப்பட்டது","✔ Paid")+' · '+TX("◐ பகுதி","◐ Part")+' · '+TX("✗ நிலுவை","✗ Due")+' · '+TX("⏩ முன்பணம்","⏩ Advance")+'</div></details></div>';
+}
+function ctSubAdmin(s,f){
+  if(CT.lvl<3||!f)return"";
+  function mo(id,v){return'<input id="'+id+'" type="month" value="'+esc(v||"")+'" style="width:auto">'}
+  return'<div class="card"><details><summary>'+TX("⚙ சந்தா அமைப்பு (நிர்வாகி)","⚙ Subscription settings (admin)")+'</summary>'+
+    '<div class="tools"><label style="margin:0">'+TX("தொடக்க மாதம்","Start month")+'</label>'+mo("sfStart",s.start)+'<select id="sfStatus" style="width:auto"><option value="Active"'+(s.status==="Active"?' selected':'')+'>'+TX("செயலில்","Active")+'</option><option value="Exempt"'+(s.status==="Exempt"?' selected':'')+'>'+TX("விலக்கு","Exempt")+'</option><option value="Stopped"'+(s.status==="Stopped"?' selected':'')+'>'+TX("நிறுத்தப்பட்டது","Stopped")+'</option></select>'+
+    '<label style="margin:0">'+TX("முடிவு மாதம்","End month")+'</label>'+mo("sfEnd",s.end)+'<button type="button" class="sm p" data-ct="subsave">'+TX("சேமி","Save")+'</button></div>'+
+    '<p class="mut">'+TX("தொடக்க மாதத்தைக் காலியாக விட்டால் பொதுவான தொடக்க மாதம் பயன்படுத்தப்படும். 'நிறுத்தப்பட்டது' எனில் முடிவு மாதம் தேவை.","Leave the start month empty to use the default start month. 'Stopped' needs an end month.")+'</p>'+
+    '<div class="tools"><label style="margin:0">'+TX("இந்தக் குடும்பத்துக்கு மட்டும் மாதத் தொகை","Monthly amount for this family only")+'</label>'+mo("sfRFrom","")+'<input id="sfRAmt" type="number" min="0" step="1" placeholder="₹" style="width:100px"><button type="button" class="sm" data-ct="famrate">'+TX("அமை","Set")+'</button></div>'+
+    '<p class="mut">'+TX("தேர்ந்தெடுத்த மாதம் முதல் மட்டுமே பொருந்தும்; முந்தைய மாதங்களின் நிலுவை மாறாது.","Applies only from the chosen month; earlier months are not changed.")+(s.custom?' · '+TX("இந்தக் குடும்பத்துக்குச் சிறப்புத் தொகை உள்ளது.","This family has a custom amount."):'')+'</p></details></div>';
+}
+function ctPayForm(){
+  var funds=CT.init.funds,st=CT.init.settings,lvl=CT.lvl,donor=CT.donor,s=CT.fam.sub;
+  var nf='style="width:auto"';
+  return'<div class="card" id="ctPayCard"><h2>'+TX("பணம் பெறு","Receive payment")+'</h2><div id="ptMsg"></div>'+
+    (donor?'<label for="ptDonor">'+TX("நன்கொடையாளர் பெயர்","Donor name")+'</label><input id="ptDonor" autocomplete="off"><label for="ptDonorPh">'+TX("அலைபேசி எண் (விரும்பினால்)","Mobile number (optional)")+'</label><input id="ptDonorPh" type="tel" inputmode="numeric">':
+     '<div class="tools"><label style="margin:0"><input type="radio" name="ptype" value="Subscription" checked '+nf+'> <span>'+TX("சந்தா","Subscription")+'</span></label><label style="margin:0"><input type="radio" name="ptype" value="Fund" '+nf+'> <span>'+TX("நிதி / காணிக்கை","Fund / offering")+'</span></label></div>')+
+    (donor?'':'<div id="ptSub"><div class="mut">'+TX("விரைவுத் தொகை:","Quick amounts:")+'</div><div class="tools">'+
+      [1,3,6,12].map(function(n){return'<button type="button" class="sm" data-ct="plan" data-n="'+n+'">'+(n===1?TX("1 மாதம்","1 month"):TX(n+" மாதங்கள்",n+" months"))+'</button>'}).join("")+
+      '<button type="button" class="sm" data-ct="plan" data-n="due">'+TX("முழு நிலுவை","Full dues")+'</button></div></div>')+
+    '<div id="ptFund" class="'+(donor?'':'hide')+'"><label for="ptFundSel">'+TX("நிதி","Fund")+'</label><select id="ptFundSel"><option value="">'+TX("தேர்வு செய்க","Select")+'</option>'+funds.map(function(f){return'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>'}).join("")+'</select></div>'+
+    '<label for="ptAmt">'+TX("தொகை (₹)","Amount (₹)")+'</label><input id="ptAmt" type="number" inputmode="decimal" min="1" step="0.01">'+
+    '<label for="ptMode">'+TX("செலுத்தும் முறை","Mode")+'</label><select id="ptMode"><option value="Cash">'+TX("ரொக்கம்","Cash")+'</option><option value="UPI">UPI</option><option value="Cheque">'+TX("காசோலை","Cheque")+'</option></select>'+
+    '<div id="ptRefBox" class="hide"><label for="ptRef" id="ptRefL"></label><input id="ptRef" autocomplete="off"><div id="ptUpi" class="mut hide"></div><label for="ptRef2" id="ptRef2L" class="hide"></label><input id="ptRef2" class="hide" autocomplete="off"></div>'+
+    '<label for="ptDate">'+TX("பெற்ற தேதி","Date received")+'</label><input id="ptDate" type="date" value="'+ctDay(0)+'" max="'+ctDay(0)+'" min="'+ctDay(lvl>=2?400:7)+'" '+nf+'>'+
+    '<label for="ptNote">'+TX("குறிப்பு (விரும்பினால்)","Note (optional)")+'</label><input id="ptNote" maxlength="200" autocomplete="off">'+
+    '<button type="button" id="ptGo" class="p" style="width:100%;margin-top:12px" data-ct="pay">'+TX("ரசீது உருவாக்கு","Create receipt")+'</button></div>';
+}
+function ctDrawFam(){
+  var j=CT.fam,f=j.family,s=j.sub,h='';
+  h+='<div class="card"><div class="hd"><h2>'+(f?esc(f.head):TX("நன்கொடை (பட்டியலில் இல்லாதவர்)","Donation (not in the family list)"))+'</h2><button type="button" class="sm" data-ct="back">'+TX("← பட்டியலுக்குத் திரும்பு","← Back to the list")+'</button></div>'+
+     (f?'<div class="mut">'+esc(f.anbiyam)+' · '+esc(f.phone)+(f.addr?' · '+esc(f.addr):'')+'</div>':'')+'</div>';
+  if(f){h+=ctSubCard(s)+ctSubAdmin(s,f)}
+  h+=ctPayForm();
+  if(f)h+='<div class="card"><h2>'+TX("இந்தக் குடும்பத்தின் ரசீதுகள்","This family's receipts")+'</h2>'+ctPayItems(j.payments,CT.lvl>=2)+'</div>';
+  $("ctFam").innerHTML=h;ctModeUI();window.scrollTo(0,0);
+}
+function ctModeUI(){
+  var m=$("ptMode");if(!m)return;m=m.value;
+  $("ptRefBox").classList.toggle("hide",m==="Cash");
+  $("ptRefL").textContent=m==="UPI"?TX("UPI பரிவர்த்தனை எண் (UTR)","UPI transaction number (UTR)"):TX("காசோலை எண்","Cheque number");
+  $("ptRef").value="";$("ptRef2").value="";
+  $("ptRef2L").classList.toggle("hide",m!=="Cheque");$("ptRef2").classList.toggle("hide",m!=="Cheque");
+  $("ptRef2L").textContent=TX("வங்கி / காசோலை தேதி","Bank / cheque date");
+  var u=$("ptUpi"),id=CT.init&&CT.init.settings.upiId;u.classList.toggle("hide",!(m==="UPI"&&id));u.textContent=m==="UPI"&&id?TX("தேவாலய UPI","Church UPI")+" · "+id:"";
+}
+function ctTypeUI(){
+  var t=document.querySelector('input[name=ptype]:checked');if(!t)return;
+  $("ptSub").classList.toggle("hide",t.value!=="Subscription");$("ptFund").classList.toggle("hide",t.value!=="Fund");
+}
+function ctPlan(n){
+  var s=CT.fam.sub;
+  if(!s||!s.configured||!(s.rate>0)){ptm(TX("மாதச் சந்தா தொகை / தொடக்க மாதம் அமைக்கப்படவில்லை.","The monthly amount / start month is not set."),"bad");return}
+  var map={"1":"Monthly","3":"Quarterly","6":"Half-yearly","12":"Annual"};
+  if(n==="due"){var b=Math.max(0,s.balance);if(b<=0){ptm(TX("நிலுவை இல்லை.","Nothing is due."),"ok");return}$("ptAmt").value=b;CT.plan="Custom"}
+  else{$("ptAmt").value=s.rate*Number(n);CT.plan=map[n]}
+  ptm("");
+}
+async function ctPay(){
+  var f=CT.fam.family,type=CT.donor?"Fund":(document.querySelector('input[name=ptype]:checked')||{}).value||"Subscription";
+  var amt=Number($("ptAmt").value),mode=$("ptMode").value,ref=$("ptRef").value.trim(),ref2=$("ptRef2").value.trim(),fund=$("ptFundSel").value;
+  if(CT.donor&&$("ptDonor").value.trim().length<2){ptm(errText({error:"donor"}),"bad");return}
+  if(type==="Fund"&&!fund){ptm(errText({error:"fund"}),"bad");return}
+  if(!(amt>0)){ptm(errText({error:"amount"}),"bad");return}
+  if(mode==="UPI"&&!/^[A-Za-z0-9]{6,40}$/.test(ref)||mode==="Cheque"&&!/^[0-9]{4,10}$/.test(ref)){ptm(errText({error:"ref"}),"bad");return}
+  var fo=CT.init.funds.filter(function(x){return x.id===fund})[0],who=f?f.head:$("ptDonor").value.trim();
+  if(!confirm([TX("ரசீது உருவாக்கவா?","Create the receipt?"),who,(type==="Fund"?(fo?fo.name:""):TX("சந்தா","Subscription"))+" · "+inr(amt)+" · "+modeL(mode)+(ref?" · "+ref:"")].map(tx).join("\n")))return;
+  var j=await ctCall("ctPay",{reqId:CT.req,famId:f?f.id:"",type:type,fundId:fund,amount:amt,mode:mode,ref:ref,refExtra:ref2,plan:type==="Subscription"?(CT.plan||"Custom"):"",
+    note:$("ptNote").value.trim(),payDate:$("ptDate").value,donor:CT.donor?$("ptDonor").value.trim():"",donorPhone:CT.donor?$("ptDonorPh").value.trim():""});
+  if(!(j&&j.ok)){ptm(errText(j),"bad");return}
+  CT.req=newToken();
+  var after="",phone=f?f.phone:(CT.donor?$("ptDonorPh").value:"");
+  if(f){var fj=await ctCall("ctFamily",{id:f.id});if(fj&&fj.ok){CT.fam=fj;ctDrawFam();
+    if(type==="Subscription"){var s=fj.sub;after='<div class="msg ok" style="margin:10px 0 0">'+TX("தற்போதைய நிலை","Current status")+' · '+(s.balance>0.004?TX("நிலுவை","Outstanding")+' '+inr(s.balance):(s.balance<-0.004?TX("முன்பணம் (மீதம்)","Advance (credit)")+' '+inr(-s.balance):TX("நிலுவை இல்லை","Nothing due")))+' · '+TX("எதுவரை செலுத்தப்பட்டுள்ளது","Paid up to")+' '+esc(ymL(s.paidUpTo))+'</div>'}}}
+  else ctOpenDonor();
+  ctShowRc(j.receipt,phone,after);
+}
+
+/* ---------- my collection ---------- */
+async function ctMine(off){
+  CT.mine.off=off||0;
+  var j=await ctCall("ctMine",{from:$("mnFrom").value||ctDay(0),to:$("mnTo").value||ctDay(0),off:CT.mine.off});
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  $("mnBody").innerHTML='<div class="kpis">'+kpi(inr(j.sum),TX("மொத்தம்","Total"))+kpi(inr(j.cash),TX("ரொக்கம்","Cash"))+kpi(inr(j.upi),"UPI")+kpi(inr(j.cheque),TX("காசோலை","Cheque"))+kpi(j.count,TX("ரசீதுகள்","Receipts"))+(j.cancelled?kpi(j.cancelled,TX("ரத்து செய்யப்பட்டவை","Cancelled")):'')+'</div>'+
+    '<div class="card">'+ctPayItems(j.rows,CT.lvl>=2)+pgH("m",j.off,j.limit,j.total)+'</div>';
+}
+
+/* ---------- reports ---------- */
+function rpShow(){
+  var k=CT.rp;[].forEach.call($("rpFil").querySelectorAll("[data-for]"),function(e){e.classList.toggle("hide",e.getAttribute("data-for").split(" ").indexOf(k)<0)});
+  [].forEach.call($("rpTabs").querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.v===k)});
+  rpLoad(0);
+}
+function rpPayload(){
+  return{kind:CT.rp,from:$("rpFrom").value,to:$("rpTo").value,mode:$("rpMode").value,type:$("rpType").value,anbId:$("rpAnb").value,q:$("rpQ").value.trim(),owing:$("rpOwe").value==="all"?"all":true};
+}
+async function rpLoad(off){
+  CT.rpOff=off||0;var p=rpPayload();p.off=CT.rpOff;
+  var j=await ctCall("ctReport",p);
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  var h="",k=CT.rp;
+  if(k==="summary"){
+    h='<div class="kpis">'+kpi(inr(j.sum),TX("மொத்த வசூல்","Total collected"))+kpi(j.count,TX("ரசீதுகள்","Receipts"))+kpi(inr(j.cash),TX("ரொக்கம்","Cash"))+kpi(inr(j.upi),"UPI")+kpi(inr(j.cheque),TX("காசோலை","Cheque"))+kpi(j.cancelled+" · "+inr(j.cancelledAmt),TX("ரத்து செய்யப்பட்டவை","Cancelled"))+'</div>'+
+      '<div class="card"><h2>'+TX("நிதி / சந்தா வாரியாக","By fund / subscription")+'</h2>'+(j.byFund.length?ctTbl([TX("எதற்காக","For"),TX("ரசீதுகள்","Receipts"),TX("தொகை","Amount")],j.byFund.map(function(x){return[x.sub?TX("சந்தா","Subscription"):esc(x.name),x.n,inr(x.amt)]}),[1,2]):'<p class="mut">'+TX("பதிவுகள் இல்லை.","No entries.")+'</p>')+'</div>'+
+      '<div class="card"><h2>'+TX("வசூலித்தவர் வாரியாக","By collector")+'</h2>'+(j.byCollector.length?ctTbl([TX("பெற்றவர்","Received by"),TX("ரசீதுகள்","Receipts"),TX("தொகை","Amount")],j.byCollector.map(function(x){return[esc(x.name),x.n,inr(x.amt)]}),[1,2]):'<p class="mut">'+TX("பதிவுகள் இல்லை.","No entries.")+'</p>')+'</div>'+
+      '<div class="card"><h2>'+TX("நாள் வாரியாக","By day")+'</h2>'+(j.byDay.length?ctTbl([TX("தேதி","Date"),TX("ரசீதுகள்","Receipts"),TX("தொகை","Amount")],j.byDay.map(function(x){return[esc(dmy(x.date)),x.n,inr(x.amt)]}),[1,2]):'<p class="mut">'+TX("பதிவுகள் இல்லை.","No entries.")+'</p>')+'</div>';
+  }else if(k==="dues"){
+    h=(j.defaultStart?'':'<p class="msg bad">'+TX("சந்தா தொடக்க மாதம் அமைக்கப்படவில்லை. 'சந்தா அமைப்பு' பகுதியில் அமைக்கவும்.","The subscription start month is not set. Set it under 'Subscription settings'.")+'</p>')+
+      '<div class="kpis">'+kpi(j.nOwe+" / "+j.families,TX("நிலுவை உள்ள குடும்பங்கள்","Families owing"))+kpi(inr(j.owe),TX("மொத்த நிலுவை","Total outstanding"))+kpi(j.nAdv,TX("முன்பணம் செலுத்தியவர்கள்","Paid in advance"))+kpi(inr(j.adv),TX("மொத்த முன்பணம்","Total advance"))+'</div>'+
+      '<div class="card">'+(j.rows.length?ctTbl([TX("அன்பியம்","Anbiyam"),TX("குடும்பத் தலைவர்","Head of family"),TX("அலைபேசி எண்","Mobile number"),TX("செலுத்த வேண்டியது","Due"),TX("செலுத்தியது","Paid"),TX("நிலுவை","Balance"),TX("நிலுவை மாதங்கள்","Months owing"),TX("எதுவரை","Paid up to"),""],
+        j.rows.map(function(r){return[esc(r.anbiyam),esc(r.head),esc(r.phone),inr(r.due),inr(r.paid),'<b>'+(r.balance>0.004?inr(r.balance):(r.balance<-0.004?'−'+inr(-r.balance):'0'))+'</b>',r.owing,esc(ymL(r.paidUpTo)),'<button type="button" class="sm" data-ct="openfam" data-id="'+esc(r.id)+'">'+TX("திற","Open")+'</button>']}),[3,4,5,6])+pgH("r",j.off,j.limit,j.total):'<p class="mut">'+TX("நிலுவை உள்ள குடும்பங்கள் இல்லை.","No families with dues.")+'</p>')+'</div>';
+  }else if(k==="funds"){
+    h='<div class="card">'+j.funds.map(function(f){var pc=f.target?Math.min(100,Math.round(f.collected*100/f.target)):0;
+      return'<div class="hb"><span class="l">'+esc(f.name)+(f.active?'':' · <span class="vbadge off">'+TX("மூடப்பட்டது","Closed")+'</span>')+'</span><span class="t"><i class="b1" style="width:'+pc+'%"></i></span><span class="n">'+inr(f.collected)+(f.target?' / '+inr(f.target)+' · '+pc+'%':'')+'</span></div>'}).join("")+'</div>';
+  }else{
+    h='<div class="kpis">'+kpi(inr(j.sum),TX("மொத்தம்","Total"))+kpi(j.count,TX("ரசீதுகள்","Receipts"))+'</div><div class="card">'+ctPayItems(j.rows,CT.lvl>=2)+pgH("r",j.off,j.limit,j.total)+'</div>';
+  }
+  $("rpBody").innerHTML=h;
+}
+async function rpCsv(){
+  var p=rpPayload();var j=await ctCall("ctExport",p);
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  rowsCsv(j.headers,j.rows,"contributions-"+CT.rp+"-"+ctDay(0)+".csv");
+}
+
+/* ---------- funds (admin) ---------- */
+async function ctFunds(){
+  var j=await ctCall("ctReport",{kind:"funds"});
+  if(!(j&&j.ok)){ctm(errText(j),"bad");return}
+  regFunds(j.funds);
+  $("ctF").innerHTML='<div class="card"><h2>'+TX("நிதிகள்","Funds")+'</h2>'+j.funds.map(function(f){var pc=f.target?Math.min(100,Math.round(f.collected*100/f.target)):0;
+    return'<div class="list-item"><b>'+esc(f.name)+(f.en?' <span class="mut">'+esc(f.en)+'</span>':'')+'</b><div class="hb"><span class="l">'+inr(f.collected)+(f.target?' / '+inr(f.target):'')+'</span><span class="t"><i class="b1" style="width:'+pc+'%"></i></span><span class="n"><span class="vbadge '+(f.active?'on':'off')+'">'+(f.active?TX("செயலில்","Active"):TX("மூடப்பட்டது","Closed"))+'</span></span></div>'+
+      '<button type="button" data-ct="fedit" data-id="'+esc(f.id)+'" data-n="'+esc(f.name)+'" data-e="'+esc(f.en)+'" data-t="'+f.target+'" data-o="'+esc(f.notes)+'" style="'+BS+'">'+TX("திருத்து","Edit")+'</button>'+
+      '<button type="button" data-ct="ftog" data-id="'+esc(f.id)+'" data-v="'+(f.active?0:1)+'" style="'+BS+'">'+(f.active?TX("மூடு","Close"):TX("மீண்டும் திற","Reopen"))+'</button></div>'}).join("")+'</div>'+
+    '<div class="card"><h2 id="cfH">'+TX("புதிய நிதி","New fund")+'</h2><input type="hidden" id="cfId"><label for="cfName">'+TX("நிதியின் பெயர்","Fund name")+'</label><input id="cfName" autocomplete="off"><label for="cfEn">'+TX("ஆங்கிலப் பெயர் (விரும்பினால்)","English name (optional)")+'</label><input id="cfEn" autocomplete="off">'+
+    '<label for="cfTarget">'+TX("இலக்குத் தொகை ₹ (விரும்பினால்)","Target amount ₹ (optional)")+'</label><input id="cfTarget" type="number" min="0" step="1"><label for="cfNotes">'+TX("குறிப்பு (விரும்பினால்)","Notes (optional)")+'</label><input id="cfNotes" autocomplete="off">'+
+    '<div class="tools" style="margin-top:12px"><button type="button" class="p" data-ct="fsave">'+TX("சேமி","Save")+'</button><button type="button" data-ct="fnew">'+TX("புதியது","New")+'</button></div></div>';
+}
+function cfFill(id,n,e,t,o){$("cfId").value=id||"";$("cfName").value=n||"";$("cfEn").value=e||"";$("cfTarget").value=t&&Number(t)?t:"";$("cfNotes").value=o||"";$("cfH").textContent=id?TX("நிதியைத் திருத்து","Edit fund"):TX("புதிய நிதி","New fund")}
+
+/* ---------- settings (admin) ---------- */
+function ctSettingsUI(){
+  var st=CT.init.settings,rs=CT.init.rates||[];
+  $("ctS").innerHTML='<div class="card"><h2>'+TX("பொது அமைப்புகள்","General settings")+'</h2>'+
+    '<label for="csStart">'+TX("பொதுவான சந்தா தொடக்க மாதம்","Default subscription start month")+'</label><input id="csStart" type="month" value="'+esc(st.defaultStart||"")+'" style="width:auto">'+
+    '<p class="mut">'+TX("ஒவ்வொரு குடும்பத்துக்கும் தனியாக அமைக்காவிட்டால் இந்த மாதம் முதல் சந்தா கணக்கிடப்படும்.","Subscription is counted from this month unless a family has its own start month.")+'</p>'+
+    '<label for="csParish">'+TX("ரசீதில் வரும் பங்கின் பெயர்","Parish name shown on receipts")+'</label><input id="csParish" value="'+esc(st.parishName||"")+'" maxlength="80">'+
+    '<label for="csUpi">'+TX("தேவாலய UPI முகவரி","Church UPI ID")+'</label><input id="csUpi" value="'+esc(st.upiId||"")+'" maxlength="60" autocomplete="off">'+
+    '<button type="button" class="p" data-ct="setsave" style="width:100%;margin-top:12px">'+TX("சேமி","Save")+'</button></div>'+
+    '<div class="card"><h2>'+TX("மாதச் சந்தா தொகை (எல்லாக் குடும்பங்களுக்கும்)","Monthly subscription amount (all families)")+'</h2>'+
+    (rs.length?ctTbl([TX("மாதம் முதல்","From month"),TX("தொகை","Amount")],rs.map(function(r){return[esc(ymL(r.from)),inr(r.amt)]}),[1]):'<p class="msg bad">'+TX("இன்னும் தொகை அமைக்கப்படவில்லை.","No amount has been set yet.")+'</p>')+
+    '<div class="tools" style="margin-top:10px"><label style="margin:0">'+TX("மாதம் முதல்","From month")+'</label><input id="crFrom" type="month" style="width:auto"><input id="crAmt" type="number" min="0" step="1" placeholder="₹" style="width:110px"><button type="button" class="p" data-ct="ratesave">'+TX("சேர் / திருத்து","Add / correct")+'</button></div>'+
+    '<p class="mut">'+TX("புதிய தொகை குறிப்பிட்ட மாதம் முதல் மட்டுமே பொருந்தும்; கடந்த மாதங்களின் நிலுவை மாறாது. அதே மாதத்துக்கு மீண்டும் உள்ளிட்டால் தொகை திருத்தப்படும்.","A new amount applies only from the chosen month; past dues do not change. Entering the same month again corrects its amount.")+'</p></div>';
+}
+async function ctDo(j,okMsg,then){if(j&&j.ok){ctm(okMsg,"ok");if(then)then()}else ctm(errText(j),"bad")}
+
+/* ---------- events ---------- */
+$("vC").addEventListener("click",function(e){
+  var b=e.target.closest("[data-ct]");if(!b||b.disabled)return;
+  var a=b.dataset.ct,id=b.dataset.id,fam=CT.fam&&CT.fam.family;
+  if(a==="tab")ctSub(b.dataset.v);
+  else if(a==="find")ctFind(0);else if(a==="fprev")ctFind(Math.max(0,CT.find.off-10));else if(a==="fnext")ctFind(CT.find.off+10);
+  else if(a==="fam")ctOpenFam(id);else if(a==="back")ctBack();else if(a==="donor")ctOpenDonor();
+  else if(a==="plan")ctPlan(b.dataset.n);else if(a==="pay")ctPay();
+  else if(a==="rcpt")ctReceipt(id);else if(a==="cancel")ctCancel(id);
+  else if(a==="mine")ctMine(0);else if(a==="mprev")ctMine(Math.max(0,CT.mine.off-10));else if(a==="mnext")ctMine(CT.mine.off+10);
+  else if(a==="rp"){CT.rp=b.dataset.v;rpShow()}else if(a==="rpgo")rpLoad(0);else if(a==="rpcsv")rpCsv();
+  else if(a==="rprev")rpLoad(Math.max(0,CT.rpOff-10));else if(a==="rpnext")rpLoad(CT.rpOff+10);
+  else if(a==="openfam"){ctSub("R");ctOpenFam(id)}
+  else if(a==="fedit"){cfFill(id,b.dataset.n,b.dataset.e,b.dataset.t,b.dataset.o);$("cfName").focus()}else if(a==="fnew")cfFill();
+  else if(a==="fsave"){ctCall("ctFundSave",{id:$("cfId").value,name:$("cfName").value,en:$("cfEn").value,target:$("cfTarget").value,notes:$("cfNotes").value}).then(function(j){ctDo(j,TX("நிதி சேமிக்கப்பட்டது.","Fund saved."),function(){ctOpen()})})}
+  else if(a==="ftog"){ctCall("ctFundStatus",{id:id,active:b.dataset.v==="1"}).then(function(j){ctDo(j,TX("நிதியின் நிலை மாற்றப்பட்டது.","Fund status changed."),function(){ctOpen()})})}
+  else if(a==="setsave"){ctCall("ctSetting",{defaultStart:$("csStart").value,parishName:$("csParish").value,upiId:$("csUpi").value}).then(function(j){ctDo(j,TX("அமைப்புகள் சேமிக்கப்பட்டன.","Settings saved."),function(){ctOpen()})})}
+  else if(a==="ratesave"){ctCall("ctRateSave",{scope:"ALL",from:$("crFrom").value,amount:$("crAmt").value}).then(function(j){ctDo(j,TX("தொகை சேமிக்கப்பட்டது.","Amount saved."),function(){ctOpen()})})}
+  else if(a==="subsave"&&fam){ctCall("ctSubSave",{famId:fam.id,start:$("sfStart").value,status:$("sfStatus").value,end:$("sfEnd").value}).then(function(j){ctDo(j,TX("சந்தா அமைப்பு சேமிக்கப்பட்டது.","Subscription settings saved."),function(){ctOpenFam(fam.id)})})}
+  else if(a==="famrate"&&fam){ctCall("ctRateSave",{scope:fam.id,from:$("sfRFrom").value,amount:$("sfRAmt").value}).then(function(j){ctDo(j,TX("தொகை சேமிக்கப்பட்டது.","Amount saved."),function(){ctOpenFam(fam.id)})})}
+});
+$("vC").addEventListener("change",function(e){if(e.target.id==="ptMode")ctModeUI();else if(e.target.name==="ptype")ctTypeUI()});
+$("vC").addEventListener("input",function(e){if(e.target.id==="ptAmt")CT.plan="Custom"});
+$("vC").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="ctQ")ctFind(0)});
+$("tC").onclick=function(){tab("C");ctOpen()};
+$("rcClose").onclick=ctRcClose;$("rcPrint").onclick=ctRcPrint;$("rcWa").onclick=ctRcWa;
+$("rcm").onclick=function(e){if(e.target===this)ctRcClose()};
+async function vContrib(sel){
+  var j=await call({action:"volContrib",admin:adminPw,mobile:sel.dataset.vct,level:sel.value});
+  if(j&&j.ok)vm(TX("பங்களிப்புகள் அணுகல் மாற்றப்பட்டது.","Contributions access changed."),"ok");else vm(errText(j),"bad");
+  loadVols();
+}
+$("vList").addEventListener("change",function(e){var s=e.target.closest("select[data-vct]");if(s)vContrib(s)});
+/* error texts for the new module */
+function ctOpts(cur){return[["None",TX("அணுகல் இல்லை","No access")],["Entry",TX("பணம் பெறுதல் மட்டும்","Receive payments only")],["Manager",TX("பணம் பெறுதல் + அறிக்கைகள் + ரத்து","Receive payments + reports + cancel")]].map(function(x){return'<option value="'+x[0]+'"'+(cur===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join("")}
+TX("பங்களிப்புகள் அணுகல்","Contributions access");TX("WhatsApp எண்","WhatsApp number");TX("💰 பங்களிப்புகள்","💰 Contributions");TX("அச்சிடு / PDF","Print / PDF");TX("மூடு","Close");
+$("vCt").innerHTML=ctOpts("None");
 
 addMember();renderList();setLang(LANG);if(!cardBoot())boot();
 </script>
