@@ -1169,17 +1169,8 @@ function gridBuild(){
     '<span class="tools noprint"><button id="grRef" type="button" class="sm">⟳ '+TX("புதுப்பி","Refresh")+'</button><button id="grClr" type="button" class="sm">'+TX("வடிகட்டிகளை அழி","Clear filters")+'</button><button id="grCsv" type="button" class="sm">CSV</button><button id="grDis" type="button" class="sm">'+TX("மாற்றங்களை நீக்கு","Discard changes")+'</button><button id="grSave" type="button" class="sm p">'+TX("சேமி","Save")+'</button></span></div>'+
     '<p class="mut" style="margin:0 0 8px">'+TX("ஒவ்வொரு தலைப்புக்குக் கீழும் உள்ள பெட்டியில் தட்டச்சு செய்து வடிகட்டலாம் (காலி கலங்களுக்கு = என்று உள்ளிடவும்). தலைப்பைத் தொட்டு வரிசைப்படுத்தலாம். கலத்தைத் திருத்தலாம்; Google Sheet / Excel-இல் இருந்து பல கலங்களை நகலெடுத்து ஒட்டலாம். மஞ்சள் = சேமிக்கப்படாத மாற்றம், சிவப்பு = தவறு. 'சேமி' அழுத்தும் வரை தாளில் மாறாது. அன்பியம், குடும்பத் தலைவர், அலைபேசி, முகவரி, இருப்பிடம் ஆகியவற்றை மாற்றினால் அந்தக் குடும்பத்தின் எல்லா வரிசைகளிலும் மாறும்.","Type under any heading to filter (enter = for blank cells). Click a heading to sort. Edit a cell, or copy several cells from Google Sheets / Excel and paste. Yellow = unsaved change, red = problem. Nothing changes in the sheet until you press Save. Changing anbiyam, head, phone, address or location changes ALL rows of that family.")+'</p>'+
     '<div id="grMsg"></div>'+
-    '<details open class="noprint" style="margin-bottom:8px"><summary>'+TX("தொகுதி மாற்றம் (தற்போது வடிகட்டிய எல்லா வரிசைகளுக்கும்)","Bulk update (all rows in the current filter)")+'</summary>'+
-    '<div class="tools" style="margin-top:6px"><select id="grBc" aria-label="column" style="min-width:200px"></select><span id="grBvw"></span><button id="grBa" type="button" class="sm p">'+TX("வடிகட்டிய எல்லா வரிசைகளிலும் அமை","Set on all filtered rows")+'</button></div>'+
-    '<p class="mut" style="margin:4px 0 0">'+TX("எ.கா: அன்பியம் + 'புது நன்மை தேதி' காலியாக என வடிகட்டி, புது நன்மை தேதியை ஒரே முறையில் அமைக்கலாம்.","e.g. filter the first-communion batch (by anbiyam / birth date), then set the First Communion date and place once.")+'</p></details>'+
     '<div class="gwrap"><table class="gt"><thead id="grHead"></thead><tbody id="grBody"></tbody></table></div>'+
     '<div class="pager noprint"><button id="grPrev" type="button" class="sm">'+TX("← முந்தைய 100","← Previous 100")+'</button><span id="grInfo" class="mut"></span><button id="grNext" type="button" class="sm">'+TX("அடுத்த 100 →","Next 100 →")+'</button></div></div>';
-}
-function gBulkCtl(){
-  var c=GR.cols[+$("grBc").value];if(!c)return;
-  $("grBvw").innerHTML=c.t==="sel"?'<select id="grBv"><option value=""></option>'+c.o.map(gOpt).join("")+'</select>':
-    c.t==="anb"?'<select id="grBv">'+GR.anb.filter(function(a){return a.a}).map(function(a){return gOpt(a.n)}).join("")+'</select>':
-    '<input id="grBv" type="text" placeholder="'+(c.t==="date"?"yyyy-mm-dd":"")+'" style="min-width:170px">';
 }
 function gridLoad(keep){
   return call({action:"gridList",admin:adminPw}).then(function(j){
@@ -1189,8 +1180,7 @@ function gridLoad(keep){
     GR.rows.forEach(function(r){GR.byRow[r[0]]=r;var id=r[GR.idI+1];(GR.fam[id]=GR.fam[id]||[]).push(r)});
     if(!keep){GR.filt={};GR.sort={i:-1,d:1}}
     gridHead();
-    $("grBc").innerHTML=GR.cols.map(function(c,i){return c.e?'<option value="'+i+'">'+esc(c.h)+'</option>':''}).join("");
-    gBulkCtl();gridView();
+    gridView();
     return true;
   });
 }
@@ -1218,14 +1208,6 @@ async function gridSave(){
   if(!stop&&!fail){await gridLoad(true);grM(L(saved+" கல மாற்றங்கள் சேமிக்கப்பட்டன.",saved+" cell change(s) saved."),"ok")}
   else{gridRender();if(!stop)grM(L(saved+" சேமிக்கப்பட்டன; "+fail+" சேமிக்கப்படவில்லை (வேறொருவர் அதே பதிவை மாற்றியிருக்கலாம்) - சிவப்பு கலங்களைப் பார்க்கவும்; 'புதுப்பி' மூலம் தற்போதைய தரவைப் பார்க்கலாம்.",saved+" saved; "+fail+" not saved (somebody may have changed the same record) - see the red cells; use Refresh to see the current data."),"bad")}
 }
-function gBulk(){
-  var n=GR.view.length;if(!n){grM(L("வடிகட்டிய வரிசைகள் இல்லை.","There are no rows in the current filter."),"bad");return}
-  var i=+$("grBc").value,c=GR.cols[i],x=gNorm(c,$("grBv").value);
-  if(x.bad){grM(L("மதிப்பு சரியாக இல்லை (தேதி yyyy-mm-dd வடிவில்; பெயர் / குடும்பத் தலைவர் காலியாக இருக்கக்கூடாது; அன்பியம் பட்டியலில் இருக்க வேண்டும்).","The value is not valid (date as yyyy-mm-dd; name / head cannot be blank; anbiyam must be in the list)."),"bad");return}
-  if(!confirm(L(n+" வரிசைகளில் '"+c.h+"' = '"+(x.v||"(காலி)")+"' என அமைக்கவா? ('சேமி' அழுத்தும் வரை தாளில் மாறாது)","Set '"+c.h+"' = '"+(x.v||"(blank)")+"' on "+n+" rows? (nothing is written until you press Save)")))return;
-  GR.view.forEach(function(r){gSet(r,i,x.v)});
-  gridRender();grM(L(n+" வரிசைகளில் மாற்றம் குறிக்கப்பட்டது. சரிபார்த்து 'சேமி' அழுத்தவும்.","Marked on "+n+" rows. Check, then press Save."),"ok");
-}
 function gCell(t){
   var tr=t.closest("tr"),r=GR.view[+tr.dataset.n],i=+t.dataset.ci,c=GR.cols[i];if(!r)return;
   var ok=gSet(r,i,t.value),p=GR.pend[r[0]+"|"+c.c];
@@ -1243,7 +1225,6 @@ $("aGrid").addEventListener("click",function(e){
   else if(b.id==="grClr"){GR.filt={};GR.sort={i:-1,d:1};gridHead();gridView()}
   else if(b.id==="grDis"){if(confirm(L("சேமிக்கப்படாத எல்லா மாற்றங்களையும் நீக்கவா?","Discard all unsaved changes?"))){GR.pend={};grM("");gridRender()}}
   else if(b.id==="grSave")gridSave();
-  else if(b.id==="grBa")gBulk();
   else if(b.id==="grPrev"){GR.off=Math.max(0,GR.off-GPS);gridRender();$("aGrid").scrollIntoView()}
   else if(b.id==="grNext"){GR.off+=GPS;gridRender();$("aGrid").scrollIntoView()}
   else if(b.id==="grCsv"){rowsCsv(GR.cols.map(function(c){return c.h}),GR.view.map(function(r){return GR.cols.map(function(c,i){return gv(r,i)})}),"members-sheet-view.csv")}
@@ -1254,7 +1235,6 @@ $("aGrid").addEventListener("input",function(e){
 });
 $("aGrid").addEventListener("change",function(e){
   var t=e.target;
-  if(t.id==="grBc"){gBulkCtl();return}
   if(t.dataset.f!==undefined){if(t.tagName==="SELECT"){GR.filt[+t.dataset.f]=t.value;gridView()}return}
   if(t.dataset.ci!==undefined&&t.closest("#grBody"))gCell(t);
 });
