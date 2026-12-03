@@ -50,6 +50,23 @@ button.link{border:0;background:none;padding:4px 0;color:var(--err)}
 .wide{overflow-x:auto;scrollbar-width:auto;scrollbar-color:var(--mut) var(--line);padding-bottom:4px}.wide::-webkit-scrollbar{height:12px}.wide::-webkit-scrollbar-track{background:var(--line);border-radius:6px}.wide::-webkit-scrollbar-thumb{background:var(--mut);border-radius:6px}
 .dt th.sortable{cursor:pointer;user-select:none}.dt th .si{opacity:.5;font-size:.85em;margin-left:5px}.dt th .sa{margin-left:5px;color:var(--pri)}.dt th.sortable:hover{color:var(--ink)}
 .wrap.wd{max-width:1100px}
+.wrap.wg{max-width:none}
+.gwrap{max-height:68vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.gt{border-collapse:separate;border-spacing:0;font-size:.82rem;width:max-content;min-width:100%}
+.gt th,.gt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;background:var(--card);text-align:left}
+.gt thead th{position:sticky;z-index:2}
+.gt thead tr:first-child th{top:0;height:32px;padding:0 8px;white-space:nowrap;color:var(--mut);font-weight:600}
+.gt thead tr:first-child th[data-s]{cursor:pointer;user-select:none}
+.gt thead tr:first-child th.ro{font-style:italic}
+.gt thead tr.gf th{top:32px;padding:2px}
+.gt .gf input,.gt .gf select{width:100%;min-width:0;padding:3px 5px;font-size:.78rem;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.gt th.rn,.gt td.rn{position:sticky;left:0;z-index:1;text-align:center;color:var(--mut);padding:0 6px;min-width:46px}
+.gt thead th.rn{z-index:3}
+.gt td input,.gt td select{width:100%;min-width:0;border:0;border-radius:0;background:transparent;padding:5px 6px;font-size:.82rem}
+.gt td input:focus,.gt td select:focus{outline:2px solid var(--pri);outline-offset:-2px;background:var(--card)}
+.gt td.ro{padding:5px 8px;color:var(--mut);white-space:nowrap;background:var(--bg)}
+.gt td.dirty{background:rgba(184,137,43,.32)}
+.gt td.inv{background:rgba(179,38,30,.32)}
 .langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .langbar button{padding:4px 12px;font-size:.85rem}
 .sm{padding:4px 10px;font-size:.82rem;margin:0}
@@ -192,7 +209,7 @@ body:not(.ctOn) #tC{display:none}
 <button id="aBack" class="link" type="button" style="margin-top:10px;color:var(--mut)">← தன்னார்வலர் உள்நுழைவு</button>
 </div>
 <div id="aBody" class="hide">
-<div class="tabs noprint wrapt"><button id="sE" class="on" type="button">இன்றைய நிகழ்வுகள்</button><button id="sA" type="button">பதிவுகள்</button><button id="sD" type="button">டாஷ்போர்டு</button><button id="sH" type="button">உள்நுழைவு வரலாறு</button><button id="sV" type="button">தன்னார்வலர்கள்</button><button id="sN" type="button">அன்பியங்கள்</button><button id="sB" type="button">நீக்கப்பட்டவை</button><button id="sC" type="button">மாற்றப் பதிவு</button><button id="alogout" type="button">வெளியேறு</button></div>
+<div class="tabs noprint wrapt"><button id="sE" class="on" type="button">இன்றைய நிகழ்வுகள்</button><button id="sA" type="button">பதிவுகள்</button><button id="sG" type="button">அட்டவணைப் பார்வை</button><button id="sD" type="button">டாஷ்போர்டு</button><button id="sH" type="button">உள்நுழைவு வரலாறு</button><button id="sV" type="button">தன்னார்வலர்கள்</button><button id="sN" type="button">அன்பியங்கள்</button><button id="sB" type="button">நீக்கப்பட்டவை</button><button id="sC" type="button">மாற்றப் பதிவு</button><button id="alogout" type="button">வெளியேறு</button></div>
 <div id="aRec" class="hide">
 <div class="card">
 <h2>அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
@@ -212,6 +229,7 @@ body:not(.ctOn) #tC{display:none}
 <button id="pwBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 </details></div>
 </div>
+<div id="aGrid" class="hide"></div>
 <div id="aVol" class="hide">
 <div class="card"><div class="hd"><h2>தன்னார்வலர்கள் (<span id="vcnt">0</span>)</h2><button id="vRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <div id="vMsg"></div>
@@ -605,7 +623,7 @@ async function loadAllFams(){   /* everything - only the dashboard / CSV need th
   aMsg(errText(j),"bad");return false;
 }
 async function refreshAdmin(){famsFresh=false;await loadPage(PG.off)}
-function adminLogout(){adminPw="";ctAccess();CT.fam=null;fams=[];pageFams=[];famsFresh=false;pageStale=false;PG.off=0;PG.total=0;VOLS=[];LOGS=[];BIN=[];ANBA=[];ANBO=[];ANBS=[];fillAnb("");dashAnb="";sub("E");$("aBody").classList.add("hide");$("aLock").classList.remove("hide");$("alist").innerHTML="";aMsg("");showGate("")}
+function adminLogout(){adminPw="";gridReset();ctAccess();CT.fam=null;fams=[];pageFams=[];famsFresh=false;pageStale=false;PG.off=0;PG.total=0;VOLS=[];LOGS=[];BIN=[];ANBA=[];ANBO=[];ANBS=[];fillAnb("");dashAnb="";sub("E");$("aBody").classList.add("hide");$("aLock").classList.remove("hide");$("alist").innerHTML="";aMsg("");showGate("")}
 function verBadge(f){var v=f.ver==="Verified";return'<span class="vbadge '+(v?'on':'pend')+'">'+(v?"சரிபார்க்கப்பட்டது":"சரிபார்ப்பு நிலுவை")+'</span>'}
 function renderAdmin(){
   var c=PG.counts;
@@ -701,7 +719,7 @@ $("adl").onclick=async function(){if(await loadAllFams())makeCsv(fams,"parish-fa
 $("alogin").onclick=adminLogin;$("alogout").onclick=adminLogout;
 $("apw").onkeydown=function(e){if(e.key==="Enter")adminLogin()};
 /* ================= DASHBOARD (admin) ================= */
-var dashOn=false,dashAnb="",X={},T=today0();
+var gridOn=false,dashOn=false,dashAnb="",X={},T=today0();
 var DP=/^(\d{4})-(\d{2})-(\d{2})/;
 function pd(s){var m=DP.exec(s||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d.getTime())?null:d}
 function today0(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
@@ -1016,7 +1034,7 @@ function renderSearch(){
   ptSet("s",$("dSBt"),cols,rows,res.map(function(x){return x.f.id}),true);
 }
 
-function updWide(){document.querySelector(".wrap").classList.toggle("wd",dashOn&&!$("vA").classList.contains("hide"))}
+function updWide(){var w=document.querySelector(".wrap"),a=!$("vA").classList.contains("hide");w.classList.toggle("wd",dashOn&&a);w.classList.toggle("wg",gridOn&&a)}
 async function changePw(){
   var cur=$("pwCur").value,n1=$("pwNew").value,n2=$("pwNew2").value,m=function(t,c){msgBox("pwMsg",t,c)};
   if(!cur||!n1){m("தற்போதைய மற்றும் புதிய கடவுச்சொல்லை உள்ளிடவும்.","bad");return}
@@ -1030,12 +1048,13 @@ async function changePw(){
 }
 $("pwBtn").onclick=changePw;
 async function sub(n){
-  dashOn=(n==="D");
-  [["A","aRec"],["D","aDash"],["V","aVol"],["H","aHist"],["E","aToday"],["N","aAnb"],["B","aBin"],["C","aLog"]].forEach(function(p){$(p[1]).classList.toggle("hide",n!==p[0]);$("s"+p[0]).classList.toggle("on",n===p[0])});
+  dashOn=(n==="D");gridOn=(n==="G");
+  [["A","aRec"],["G","aGrid"],["D","aDash"],["V","aVol"],["H","aHist"],["E","aToday"],["N","aAnb"],["B","aBin"],["C","aLog"]].forEach(function(p){$(p[1]).classList.toggle("hide",n!==p[0]);$("s"+p[0]).classList.toggle("on",n===p[0])});
   updWide();
   if(!adminPw)return;
   if(n==="A"&&pageStale){pageStale=false;loadPage()}
   if(n==="D"){if(!famsFresh)await loadAllFams();if(dashOn)renderDash()}   /* the dashboard needs every record, so it is loaded only when opened */
+  if(n==="G"){gridBuild();if(!Object.keys(GR.pend).length)await gridLoad(true)}   /* keep unsaved edits; otherwise show the current sheet */
   if(n==="V")loadVols();
   if(n==="H")loadLogs();
   if(n==="E"){if(!famsFresh)await loadAllFams();renderToday()}
@@ -1043,7 +1062,7 @@ async function sub(n){
   if(n==="B")loadBin();
   if(n==="C")loadChg(0);
 }
-$("sA").onclick=function(){sub("A")};$("sD").onclick=function(){sub("D")};$("sV").onclick=function(){sub("V")};$("sH").onclick=function(){sub("H")};$("sE").onclick=function(){sub("E")};$("sN").onclick=function(){sub("N")};$("sB").onclick=function(){sub("B")};$("sC").onclick=function(){sub("C")};
+$("sA").onclick=function(){sub("A")};$("sG").onclick=function(){sub("G")};$("sD").onclick=function(){sub("D")};$("sV").onclick=function(){sub("V")};$("sH").onclick=function(){sub("H")};$("sE").onclick=function(){sub("E")};$("sN").onclick=function(){sub("N")};$("sB").onclick=function(){sub("B")};$("sC").onclick=function(){sub("C")};
 $("dAnb").onchange=function(){dashAnb=this.value;renderDash()};
 $("dPriv").onchange=function(){$("aDash").classList.toggle("priv",this.checked)};
 $("dRef").onclick=async function(){if(await loadAllFams())renderDash()};
@@ -1058,6 +1077,205 @@ $("aDash").onclick=function(e){
   var a=e.target.closest("[data-anb]");
   if(a){var v=decodeURIComponent(a.dataset.anb);dashAnb=(dashAnb===v)?"":v;renderDash()}
 };
+
+/* ================= SHEET VIEW (admin): all Members rows, filter every column, edit cells, paste, bulk-set ================= */
+var GR={built:false,cols:[],rows:[],anb:[],view:[],pend:{},filt:{},sort:{i:-1,d:1},off:0,byRow:{},cIdx:{},fam:{},idI:0},GPS=100,GFT=null;
+function L(ta,en){return LANG==="en"?en:ta}
+function grM(t,c){msgBox("grMsg",t,c)}
+function gv(r,i){var p=GR.pend[r[0]+"|"+GR.cols[i].c];return p?p.val:r[i+1]}
+function gOpt(o){return'<option value="'+escA(o)+'">'+esc(o)+'</option>'}
+function gW(c){var k=c.k;
+  if(k==="addr")return 240;if(k==="loc"||k==="anb")return 190;if(k==="name"||k==="head")return 170;if(k==="id"||k==="at"||k==="colDate"||k==="verAt")return 130;
+  if(c.t==="date")return 110;if(k==="phone"||k==="colPhone")return 120;if(/Place$|^pob$|^rel$|^marital$|^status$|^colName$|^verBy$/.test(k))return 150;return 120}
+function gNormDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s),d,mo,y;
+  if(m){y=+m[1];mo=+m[2];d=+m[3]}
+  else{m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s);if(!m)return"";d=+m[1];mo=+m[2];y=+m[3]}   /* dd-mm-yyyy / dd/mm/yyyy typed from old paper files */
+  var t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return"";
+  return y+"-"+p2(mo)+"-"+p2(d);
+}
+function gNorm(c,v){   /* -> {v: cleaned value, bad: true when it cannot be saved} */
+  v=String(v==null?"":v).trim();var bad=v.length>500;
+  if(c.t==="date"&&v){var n=gNormDate(v);if(n)v=n;else bad=true}
+  else if(c.t==="sel"&&v&&c.o.indexOf(v)<0)bad=true;
+  else if(c.t==="anb"){var q=v.toLowerCase().replace(/\s+/g," "),a=GR.anb.filter(function(x){return x.a&&x.n.toLowerCase().replace(/\s+/g," ")===q})[0];if(a)v=a.n;else bad=true}
+  if((c.k==="name"||c.k==="head")&&!v)bad=true;
+  return{v:v,bad:bad};
+}
+function gSet(r,i,val){   /* family-level columns are changed on every row of that family */
+  var c=GR.cols[i],x=gNorm(c,val),id=r[GR.idI+1],ts=c.f?(GR.fam[id]||[r]):[r];
+  ts.forEach(function(t){var key=t[0]+"|"+c.c;if(!x.bad&&x.v===t[i+1])delete GR.pend[key];else GR.pend[key]={row:t[0],id:id,col:c.c,old:t[i+1],val:x.v,bad:x.bad}});
+  return !x.bad;
+}
+function gcell(r,c,i){
+  var v=gv(r,i),p=GR.pend[r[0]+"|"+c.c];
+  if(!c.e)return'<td class="ro">'+esc(v)+'</td>';
+  var cls=p?(p.bad||p.err?"dirty inv":"dirty"):"";
+  if(c.t==="sel"||c.t==="anb"){
+    var l=c.t==="sel"?c.o.slice():GR.anb.filter(function(a){return a.a||a.n===v}).map(function(a){return a.n});
+    if(v&&l.indexOf(v)<0)l.unshift(v);
+    return'<td class="'+cls+'"><select data-ci="'+i+'">'+(c.t==="sel"?'<option value=""></option>':'')+l.map(function(o){return'<option value="'+escA(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select></td>';
+  }
+  return'<td class="'+cls+'"><input data-ci="'+i+'" value="'+escA(v)+'"'+(c.t==="date"?' placeholder="yyyy-mm-dd"':'')+'></td>';
+}
+function grow(r){var h='<td class="rn">'+r[0]+'</td>';GR.cols.forEach(function(c,i){h+=gcell(r,c,i)});return h}
+function gridRender(){
+  var s=GR.off,e=Math.min(s+GPS,GR.view.length),h="";
+  for(var n=s;n<e;n++)h+='<tr data-n="'+n+'">'+grow(GR.view[n])+'</tr>';
+  $("grBody").innerHTML=h||'<tr><td class="ro" colspan="'+(GR.cols.length+1)+'">'+L("பதிவுகள் இல்லை.","No rows.")+'</td></tr>';
+  gInfo();
+}
+function gInfo(){
+  var n=GR.view.length,s=GR.off,e=Math.min(s+GPS,n),k=Object.keys(GR.pend).length;
+  $("grInfo").textContent=(n?s+1:0)+"–"+e+" / "+n+(n!==GR.rows.length?"  ("+L("மொத்தம்","total")+" "+GR.rows.length+")":"");
+  $("grPrev").disabled=s<=0;$("grNext").disabled=e>=n;
+  $("grSave").textContent=L("சேமி","Save")+(k?" ("+k+")":"");$("grSave").disabled=!k;$("grDis").disabled=!k;
+}
+function gridView(){
+  var fs=[];GR.cols.forEach(function(c,i){var f=String(GR.filt[i]||"").trim();if(f)fs.push([i,f.toLowerCase()])});
+  var v=GR.rows.filter(function(r){
+    for(var k=0;k<fs.length;k++){
+      var i=fs[k][0],f=fs[k][1],c=GR.cols[i],x=String(gv(r,i)).toLowerCase();
+      if(f==="="){if(x!=="")return false}
+      else if(c.t==="sel"||c.t==="ver"||c.t==="anb"){if(x!==f)return false}
+      else if(x.indexOf(f)<0)return false;
+    }
+    return true;
+  });
+  if(GR.sort.i>=0){
+    var si=GR.sort.i,d=GR.sort.d;
+    v=v.map(function(r,k){return[String(gv(r,si)),k,r]}).sort(function(a,b){
+      if(a[0]===""&&b[0]!=="")return 1;if(b[0]===""&&a[0]!=="")return -1;
+      var c=a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:"base"});return c?c*d:a[1]-b[1];
+    }).map(function(x){return x[2]});
+  }
+  GR.view=v;GR.off=0;gridRender();
+}
+function gridHead(){
+  var h1='<tr><th class="rn">#</th>',h2='<tr class="gf"><th class="rn"></th>';
+  GR.cols.forEach(function(c,i){
+    var f=GR.filt[i]||"";
+    h1+='<th data-s="'+i+'"'+(c.e?'':' class="ro"')+' style="min-width:'+gW(c)+'px">'+esc(c.h)+(GR.sort.i===i?'<span class="sa">'+(GR.sort.d>0?"▲":"▼")+'</span>':'<span class="si">⇅</span>')+'</th>';
+    if(c.t==="sel"||c.t==="ver"||c.t==="anb"){
+      var os=c.t==="anb"?GR.anb.map(function(a){return a.n}):c.o;
+      h2+='<th><select data-f="'+i+'"><option value="">'+TX("(அனைத்தும்)","(all)")+'</option><option value="="'+(f==="="?' selected':'')+'>'+TX("(காலி)","(blank)")+'</option>'+os.map(function(o){return'<option value="'+escA(o)+'"'+(f===o?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select></th>';
+    }else h2+='<th><input data-f="'+i+'" value="'+escA(f)+'" placeholder="🔍"></th>';
+  });
+  $("grHead").innerHTML=h1+'</tr>'+h2+'</tr>';
+}
+function gridBuild(){
+  if(GR.built)return;GR.built=true;
+  $("aGrid").innerHTML='<div class="card"><div class="hd"><h2>'+TX("அட்டவணைப் பார்வை (Members தாள்)","Sheet view (Members sheet)")+'</h2>'+
+    '<span class="tools noprint"><button id="grRef" type="button" class="sm">⟳ '+TX("புதுப்பி","Refresh")+'</button><button id="grClr" type="button" class="sm">'+TX("வடிகட்டிகளை அழி","Clear filters")+'</button><button id="grCsv" type="button" class="sm">CSV</button><button id="grDis" type="button" class="sm">'+TX("மாற்றங்களை நீக்கு","Discard changes")+'</button><button id="grSave" type="button" class="sm p">'+TX("சேமி","Save")+'</button></span></div>'+
+    '<p class="mut" style="margin:0 0 8px">'+TX("ஒவ்வொரு தலைப்புக்குக் கீழும் உள்ள பெட்டியில் தட்டச்சு செய்து வடிகட்டலாம் (காலி கலங்களுக்கு = என்று உள்ளிடவும்). தலைப்பைத் தொட்டு வரிசைப்படுத்தலாம். கலத்தைத் திருத்தலாம்; Google Sheet / Excel-இல் இருந்து பல கலங்களை நகலெடுத்து ஒட்டலாம். மஞ்சள் = சேமிக்கப்படாத மாற்றம், சிவப்பு = தவறு. 'சேமி' அழுத்தும் வரை தாளில் மாறாது. அன்பியம், குடும்பத் தலைவர், அலைபேசி, முகவரி, இருப்பிடம் ஆகியவற்றை மாற்றினால் அந்தக் குடும்பத்தின் எல்லா வரிசைகளிலும் மாறும்.","Type under any heading to filter (enter = for blank cells). Click a heading to sort. Edit a cell, or copy several cells from Google Sheets / Excel and paste. Yellow = unsaved change, red = problem. Nothing changes in the sheet until you press Save. Changing anbiyam, head, phone, address or location changes ALL rows of that family.")+'</p>'+
+    '<div id="grMsg"></div>'+
+    '<details open class="noprint" style="margin-bottom:8px"><summary>'+TX("தொகுதி மாற்றம் (தற்போது வடிகட்டிய எல்லா வரிசைகளுக்கும்)","Bulk update (all rows in the current filter)")+'</summary>'+
+    '<div class="tools" style="margin-top:6px"><select id="grBc" aria-label="column" style="min-width:200px"></select><span id="grBvw"></span><button id="grBa" type="button" class="sm p">'+TX("வடிகட்டிய எல்லா வரிசைகளிலும் அமை","Set on all filtered rows")+'</button></div>'+
+    '<p class="mut" style="margin:4px 0 0">'+TX("எ.கா: அன்பியம் + 'புது நன்மை தேதி' காலியாக என வடிகட்டி, புது நன்மை தேதியை ஒரே முறையில் அமைக்கலாம்.","e.g. filter the first-communion batch (by anbiyam / birth date), then set the First Communion date and place once.")+'</p></details>'+
+    '<div class="gwrap"><table class="gt"><thead id="grHead"></thead><tbody id="grBody"></tbody></table></div>'+
+    '<div class="pager noprint"><button id="grPrev" type="button" class="sm">'+TX("← முந்தைய 100","← Previous 100")+'</button><span id="grInfo" class="mut"></span><button id="grNext" type="button" class="sm">'+TX("அடுத்த 100 →","Next 100 →")+'</button></div></div>';
+}
+function gBulkCtl(){
+  var c=GR.cols[+$("grBc").value];if(!c)return;
+  $("grBvw").innerHTML=c.t==="sel"?'<select id="grBv"><option value=""></option>'+c.o.map(gOpt).join("")+'</select>':
+    c.t==="anb"?'<select id="grBv">'+GR.anb.filter(function(a){return a.a}).map(function(a){return gOpt(a.n)}).join("")+'</select>':
+    '<input id="grBv" type="text" placeholder="'+(c.t==="date"?"yyyy-mm-dd":"")+'" style="min-width:170px">';
+}
+function gridLoad(keep){
+  return call({action:"gridList",admin:adminPw}).then(function(j){
+    if(!(j&&j.ok)){grM(errText(j),"bad");return false}
+    GR.cols=j.cols;GR.rows=j.rows;GR.anb=j.anb||[];GR.pend={};GR.byRow={};GR.cIdx={};GR.fam={};
+    GR.cols.forEach(function(c,i){GR.cIdx[c.c]=i;if(c.k==="id")GR.idI=i});
+    GR.rows.forEach(function(r){GR.byRow[r[0]]=r;var id=r[GR.idI+1];(GR.fam[id]=GR.fam[id]||[]).push(r)});
+    if(!keep){GR.filt={};GR.sort={i:-1,d:1}}
+    gridHead();
+    $("grBc").innerHTML=GR.cols.map(function(c,i){return c.e?'<option value="'+i+'">'+esc(c.h)+'</option>':''}).join("");
+    gBulkCtl();gridView();
+    return true;
+  });
+}
+function gridReset(){
+  GR.rows=[];GR.view=[];GR.pend={};GR.filt={};GR.sort={i:-1,d:1};GR.off=0;GR.byRow={};GR.fam={};
+  if(GR.built){$("grHead").innerHTML="";$("grBody").innerHTML="";$("grInfo").textContent="";grM("")}
+}
+function gCommit(p){   /* a change the server accepted becomes the new 'original' value */
+  var r=GR.byRow[p.row],i=GR.cIdx[p.col];if(!r)return;
+  r[i+1]=p.val;
+  if(GR.cols[i].t==="anb"){var a=GR.anb.filter(function(x){return x.n===p.val})[0],ai=GR.cols.map(function(c){return c.k}).indexOf("anbId");if(a&&ai>-1)r[ai+1]=a.i}
+}
+async function gridSave(){
+  var ks=Object.keys(GR.pend);if(!ks.length)return;
+  if(ks.some(function(k){return GR.pend[k].bad})){grM(L("சிவப்பு நிறக் கலங்களில் தவறான மதிப்பு உள்ளது. அவற்றைச் சரிசெய்யவும் அல்லது மாற்றங்களை நீக்கவும்.","Some red cells hold an invalid value. Fix them or discard the changes."),"bad");return}
+  if(!confirm(L(ks.length+" கல மாற்றங்களை Members தாளில் சேமிக்கவா?","Save "+ks.length+" cell change(s) to the Members sheet?")))return;
+  var list=ks.map(function(k){return GR.pend[k]}),saved=0,fail=0,stop=false;
+  $("grSave").disabled=true;
+  for(var s=0;s<list.length&&!stop;s+=500){
+    var part=list.slice(s,s+500),j=await call({action:"gridSave",admin:adminPw,changes:part.map(function(p){return{row:p.row,id:p.id,col:p.col,old:p.old,val:p.val}})});
+    if(!(j&&j.ok)){grM(errText(j),"bad");stop=true;break}
+    var fk={};(j.failed||[]).forEach(function(f){fk[f[0]+"|"+f[1]]=f[2]});
+    part.forEach(function(p){var key=p.row+"|"+p.col;if(fk[key]===undefined){gCommit(p);delete GR.pend[key];saved++}else{GR.pend[key].err=fk[key];fail++}});
+  }
+  if(!stop&&!fail){await gridLoad(true);grM(L(saved+" கல மாற்றங்கள் சேமிக்கப்பட்டன.",saved+" cell change(s) saved."),"ok")}
+  else{gridRender();if(!stop)grM(L(saved+" சேமிக்கப்பட்டன; "+fail+" சேமிக்கப்படவில்லை (வேறொருவர் அதே பதிவை மாற்றியிருக்கலாம்) - சிவப்பு கலங்களைப் பார்க்கவும்; 'புதுப்பி' மூலம் தற்போதைய தரவைப் பார்க்கலாம்.",saved+" saved; "+fail+" not saved (somebody may have changed the same record) - see the red cells; use Refresh to see the current data."),"bad")}
+}
+function gBulk(){
+  var n=GR.view.length;if(!n){grM(L("வடிகட்டிய வரிசைகள் இல்லை.","There are no rows in the current filter."),"bad");return}
+  var i=+$("grBc").value,c=GR.cols[i],x=gNorm(c,$("grBv").value);
+  if(x.bad){grM(L("மதிப்பு சரியாக இல்லை (தேதி yyyy-mm-dd வடிவில்; பெயர் / குடும்பத் தலைவர் காலியாக இருக்கக்கூடாது; அன்பியம் பட்டியலில் இருக்க வேண்டும்).","The value is not valid (date as yyyy-mm-dd; name / head cannot be blank; anbiyam must be in the list)."),"bad");return}
+  if(!confirm(L(n+" வரிசைகளில் '"+c.h+"' = '"+(x.v||"(காலி)")+"' என அமைக்கவா? ('சேமி' அழுத்தும் வரை தாளில் மாறாது)","Set '"+c.h+"' = '"+(x.v||"(blank)")+"' on "+n+" rows? (nothing is written until you press Save)")))return;
+  GR.view.forEach(function(r){gSet(r,i,x.v)});
+  gridRender();grM(L(n+" வரிசைகளில் மாற்றம் குறிக்கப்பட்டது. சரிபார்த்து 'சேமி' அழுத்தவும்.","Marked on "+n+" rows. Check, then press Save."),"ok");
+}
+function gCell(t){
+  var tr=t.closest("tr"),r=GR.view[+tr.dataset.n],i=+t.dataset.ci,c=GR.cols[i];if(!r)return;
+  var ok=gSet(r,i,t.value),p=GR.pend[r[0]+"|"+c.c];
+  if(p&&t.tagName==="INPUT")t.value=p.val;
+  t.parentNode.className=p?(p.bad?"dirty inv":"dirty"):"";
+  if(c.f)[].forEach.call($("grBody").children,function(o){var q=GR.view[+o.dataset.n];if(q&&q!==r&&q[GR.idI+1]===r[GR.idI+1])o.innerHTML=grow(q)});
+  gInfo();
+  grM(ok?"":L("செல்லாத மதிப்பு (சிவப்பு கலம்). தேதி yyyy-mm-dd அல்லது dd-mm-yyyy வடிவில் இருக்க வேண்டும்.","Invalid value (red cell). Dates must be yyyy-mm-dd or dd-mm-yyyy."),"bad");
+}
+$("aGrid").addEventListener("click",function(e){
+  var th=e.target.closest("th[data-s]");
+  if(th){var i=+th.dataset.s;if(GR.sort.i===i){if(GR.sort.d>0)GR.sort.d=-1;else GR.sort={i:-1,d:1}}else GR.sort={i:i,d:1};gridHead();gridView();return}
+  var b=e.target.closest("button[id]");if(!b)return;
+  if(b.id==="grRef"){if(Object.keys(GR.pend).length&&!confirm(L("சேமிக்கப்படாத மாற்றங்கள் நீக்கப்படும். தொடரவா?","Unsaved changes will be lost. Continue?")))return;grM("");gridLoad(true)}
+  else if(b.id==="grClr"){GR.filt={};GR.sort={i:-1,d:1};gridHead();gridView()}
+  else if(b.id==="grDis"){if(confirm(L("சேமிக்கப்படாத எல்லா மாற்றங்களையும் நீக்கவா?","Discard all unsaved changes?"))){GR.pend={};grM("");gridRender()}}
+  else if(b.id==="grSave")gridSave();
+  else if(b.id==="grBa")gBulk();
+  else if(b.id==="grPrev"){GR.off=Math.max(0,GR.off-GPS);gridRender();$("aGrid").scrollIntoView()}
+  else if(b.id==="grNext"){GR.off+=GPS;gridRender();$("aGrid").scrollIntoView()}
+  else if(b.id==="grCsv"){rowsCsv(GR.cols.map(function(c){return c.h}),GR.view.map(function(r){return GR.cols.map(function(c,i){return gv(r,i)})}),"members-sheet-view.csv")}
+});
+$("aGrid").addEventListener("input",function(e){
+  var t=e.target;if(t.tagName!=="INPUT"||t.dataset.f===undefined)return;
+  clearTimeout(GFT);GFT=setTimeout(function(){GR.filt[+t.dataset.f]=t.value;gridView()},250);
+});
+$("aGrid").addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="grBc"){gBulkCtl();return}
+  if(t.dataset.f!==undefined){if(t.tagName==="SELECT"){GR.filt[+t.dataset.f]=t.value;gridView()}return}
+  if(t.dataset.ci!==undefined&&t.closest("#grBody"))gCell(t);
+});
+$("aGrid").addEventListener("paste",function(e){   /* several cells copied from Google Sheets / Excel: fill rightwards and downwards from the selected cell */
+  var t=e.target;if(t.dataset.ci===undefined||!t.closest("#grBody"))return;
+  var txt=((e.clipboardData||window.clipboardData).getData("text")||"").replace(/\r/g,"").replace(/\n$/,"");
+  if(txt.indexOf("\t")<0&&txt.indexOf("\n")<0)return;
+  e.preventDefault();
+  var n0=+t.closest("tr").dataset.n,c0=+t.dataset.ci,ok=0,bad=0;
+  txt.split("\n").forEach(function(ln,di){var r=GR.view[n0+di];if(!r)return;ln.split("\t").forEach(function(v,dj){var c=GR.cols[c0+dj];if(!c||!c.e)return;if(gSet(r,c0+dj,v))ok++;else bad++})});
+  gridRender();
+  grM(L(ok+" கலங்கள் ஒட்டப்பட்டன"+(bad?"; "+bad+" தவறானவை (சிவப்பு)":"")+". சரிபார்த்து 'சேமி' அழுத்தவும்.",ok+" cell(s) pasted"+(bad?"; "+bad+" invalid (red)":"")+". Check, then press Save."),bad?"bad":"ok");
+});
+$("aGrid").addEventListener("keydown",function(e){
+  var t=e.target;if(t.tagName!=="INPUT"||t.dataset.ci===undefined)return;
+  var dir=e.key==="Enter"?(e.shiftKey?-1:1):(e.key==="ArrowDown"?1:(e.key==="ArrowUp"?-1:0));if(!dir)return;
+  var tr=t.closest("tr"),nx=dir>0?tr.nextElementSibling:tr.previousElementSibling,n=nx&&nx.querySelector('input[data-ci="'+t.dataset.ci+'"]');
+  if(n){e.preventDefault();n.focus();n.select()}
+});
+window.addEventListener("beforeunload",function(e){if(Object.keys(GR.pend).length){e.preventDefault();e.returnValue=""}});
+
 
 
 /* ================= VOLUNTEER LOGIN (gate) ================= */
