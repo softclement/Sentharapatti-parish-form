@@ -1794,7 +1794,7 @@ function setLang(l){
   try{localStorage.setItem("parishLang",LANG)}catch(e){}
   document.documentElement.lang=LANG;
   $("lTa").classList.toggle("on",LANG==="ta");$("lEn").classList.toggle("on",LANG==="en");
-  fillRel();trWalk(document.documentElement);
+  fillRel();trWalk(document.documentElement);if(GR.built)gInfo();
 }
 $("lTa").onclick=function(){setLang("ta")};$("lEn").onclick=function(){setLang("en")};
 
@@ -2188,6 +2188,14 @@ function ctOpts(cur){return[["None",TX("அணுகல் இல்லை","No 
 TX("பங்களிப்புகள் அணுகல்","Contributions access");TX("WhatsApp எண்","WhatsApp number");TX("💰 பங்களிப்புகள்","💰 Contributions");TX("அச்சிடு / PDF","Print / PDF");TX("மூடு","Close");
 $("vCt").innerHTML=ctOpts("None");
 
+TX("அட்டவணைப் பார்வை","Sheet view");
+/* Sheet view: column headings and dropdown values arrive from the server in Tamil */
+[["முழு பெயர்","Full name"],["பாலினம்","Gender"],["பிறந்த தேதி","Date of birth"],["பிறந்த இடம்","Place of birth"],["திருமுழுக்கு தேதி","Baptism date"],["திருமுழுக்கு இடம்","Baptism place"],
+ ["புது நன்மை தேதி","First Communion date"],["புது நன்மை இடம்","First Communion place"],["உறுதி பூசுதல் தேதி","Confirmation date"],["உறுதி பூசுதல் இடம்","Confirmation place"],
+ ["திருமண நிலை","Marital status"],["திருமண/துறவற தேதி","Marriage / vows date"],["திருமண/துறவற இடம்","Marriage / vows place"],["உறுப்பினர் நிலை","Member status"],["இறந்த தேதி","Date of death"],
+ ["குடும்பத் தலைவருடன் உறவு முறை","Relationship to head"],["அன்பியம்","Anbiyam"],["குடும்பத் தலைவர்","Head of family"],["அலைபேசி எண்","Mobile number"],["முகவரி","Address"],["இருப்பிடம்","Location"],["அன்பியம் ID","Anbiyam ID"],
+ ["ஆண்","Male"],["பெண்","Female"],["மற்றவை","Other"],["உயிருடன்","Living"],["இறந்தவர்","Deceased"],["திருமணமாகாதவர்","Unmarried"],["திருமணமானவர்","Married"],["விதவை / மனைவியை இழந்தவர்","Widowed"],["துறவறம்","Religious life"]
+].forEach(function(p){TX(p[0],p[1])});
 addMember();renderList();setLang(LANG);if(!cardBoot())boot();
 </script>
 </body>
