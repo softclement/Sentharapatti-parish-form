@@ -4,181 +4,869 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sentharapatti Parish Family</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f8;--card:#fff;--ink:#17324d;--mut:#5b6f84;--line:#d3dde8;--pri:#1f4e79;--on:#fff;--acc:#b8892b;--err:#b3261e;--mbg:#fff6e0;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b28;--card:#182a3c;--ink:#e8eff6;--mut:#9db0c3;--line:#2d4359;--pri:#6fa8dc;--on:#0f1b28;--acc:#e0b04f;--err:#f2b8b5;--mbg:#2a3a2c}}
-:root[data-theme="dark"]{--bg:#0f1b28;--card:#182a3c;--ink:#e8eff6;--mut:#9db0c3;--line:#2d4359;--pri:#6fa8dc;--on:#0f1b28;--acc:#e0b04f;--err:#f2b8b5;--mbg:#2a3a2c}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --mut:#64748b;
+  --line:#e2e8f0;
+  --pri:#1e3a8a;
+  --pri-light:#eff6ff;
+  --pri-hover:#172554;
+  --on:#ffffff;
+  --acc:#d97706;
+  --acc-light:#fef3c7;
+  --succ:#059669;
+  --succ-light:#ecfdf5;
+  --err:#dc2626;
+  --err-light:#fef2f2;
+  --mbg:#f8fafc;
+  --sh-sm:0 1px 3px rgba(15,23,42,0.06),0 1px 2px rgba(15,23,42,0.04);
+  --sh-md:0 4px 14px -1px rgba(15,23,42,0.08),0 2px 6px -2px rgba(15,23,42,0.04);
+  --sh-lg:0 12px 30px -4px rgba(15,23,42,0.12),0 4px 10px -2px rgba(15,23,42,0.06);
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-xl:20px;
+  --r-pill:9999px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1120;
+    --card:#131c31;
+    --ink:#f1f5f9;
+    --mut:#94a3b8;
+    --line:#1e293b;
+    --pri:#60a5fa;
+    --pri-light:#1e293b;
+    --pri-hover:#93c5fd;
+    --on:#0b1120;
+    --acc:#fbbf24;
+    --acc-light:#2e2305;
+    --succ:#34d399;
+    --succ-light:#064e3b;
+    --err:#f87171;
+    --err-light:#450a0a;
+    --mbg:#17223b;
+    --sh-sm:0 1px 3px rgba(0,0,0,0.3);
+    --sh-md:0 4px 14px rgba(0,0,0,0.4);
+    --sh-lg:0 12px 30px rgba(0,0,0,0.55)
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1120;
+  --card:#131c31;
+  --ink:#f1f5f9;
+  --mut:#94a3b8;
+  --line:#1e293b;
+  --pri:#60a5fa;
+  --pri-light:#1e293b;
+  --pri-hover:#93c5fd;
+  --on:#0b1120;
+  --acc:#fbbf24;
+  --acc-light:#2e2305;
+  --succ:#34d399;
+  --succ-light:#064e3b;
+  --err:#f87171;
+  --err-light:#450a0a;
+  --mbg:#17223b;
+  --sh-sm:0 1px 3px rgba(0,0,0,0.3);
+  --sh-md:0 4px 14px rgba(0,0,0,0.4);
+  --sh-lg:0 12px 30px rgba(0,0,0,0.55)
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Tamil","Latha","Nirmala UI",system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:8px 0 4px;line-height:1.4}
-h2{font-size:1.05rem;margin:0 0 12px;color:var(--pri)}
-.sub{color:var(--mut);margin:0 0 16px;font-size:.92rem}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-.card.m{overflow:hidden;border-left:4px solid var(--acc);background:var(--mbg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.6 "Plus Jakarta Sans","Noto Sans Tamil","Latha","Nirmala UI",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale
+}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px;min-height:100vh}
+h1{
+  font-size:1.45rem;
+  font-weight:700;
+  margin:10px 0 6px;
+  line-height:1.35;
+  letter-spacing:-0.02em;
+  color:var(--ink)
+}
+h2{
+  font-size:1.1rem;
+  font-weight:700;
+  margin:0 0 12px;
+  color:var(--pri);
+  letter-spacing:-0.01em;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.sub{color:var(--mut);margin:0 0 18px;font-size:.92rem;line-height:1.5}
+.tabs{
+  display:flex;
+  gap:6px;
+  margin:14px 0;
+  background:var(--card);
+  padding:4px;
+  border-radius:var(--r-md);
+  border:1px solid var(--line);
+  box-shadow:var(--sh-sm);
+  overflow-x:auto;
+  scrollbar-width:none
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:1;
+  white-space:nowrap;
+  border:1.5px solid var(--pri);
+  background:var(--pri-light);
+  color:var(--pri);
+  padding:11px 16px;
+  font-size:.96rem;
+  font-weight:700;
+  border-radius:var(--r-sm);
+  transition:all .18s ease;
+  box-shadow:none
+}
+.tabs button:hover{color:var(--pri-hover);background:var(--card);border-color:var(--pri)}
+.tabs button.on{
+  background:var(--pri);
+  color:var(--on);
+  box-shadow:0 2px 8px rgba(30,58,138,0.25)
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:18px 20px;
+  margin-bottom:16px;
+  box-shadow:var(--sh-sm);
+  transition:box-shadow .2s ease,border-color .2s ease
+}
+.card:hover{box-shadow:var(--sh-md)}
+.card.m{
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-left:5px solid var(--acc);
+  background:var(--mbg);
+  box-shadow:var(--sh-sm);
+  border-radius:var(--r-lg);
+  margin-bottom:18px;
+  padding:18px 20px
+}
 .card.m input,.card.m select{background:var(--card)}
-.card.m h2{background:var(--pri);color:var(--on);margin:-16px -16px 14px -16px;padding:10px 16px}
-.card.m .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
-.card.m label{font-size:.82rem}
+.card.m h2{
+  background:linear-gradient(135deg,var(--pri),#1e293b);
+  color:var(--on);
+  margin:-18px -20px 16px -20px;
+  padding:12px 18px;
+  font-size:1.02rem;
+  letter-spacing:0;
+  border-radius:0
+}
+.card.m .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px}
+.card.m label{font-size:.84rem;margin:10px 0 3px}
 .card.m input,.card.m select{min-width:0}
 .card.m .full{grid-column:1/-1}
 .card.m .ctr{text-align:center}
-.card.m .ctr select{max-width:260px;margin:0 auto;display:block;text-align:center;text-align-last:center}
-.card.m .ctr input{max-width:260px;margin:0 auto;display:block}
-label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:420px){.row{grid-template-columns:1fr}}
-button{font:inherit;font-weight:600;border-radius:8px;padding:11px 16px;border:1px solid var(--pri);background:var(--card);color:var(--pri);cursor:pointer}
-button.p{background:var(--pri);color:var(--on)}
-button.on{background:var(--pri);color:var(--on)}
-button.link{border:0;background:none;padding:4px 0;color:var(--err)}
-.msg{padding:12px;border-radius:8px;margin:12px 0;font-weight:600}
-.ok{background:rgba(31,122,77,.15);color:var(--ink)}
-.bad{background:rgba(179,38,30,.13);color:var(--err)}
-.hide{display:none}
-.list-item{border-bottom:1px solid var(--line);padding:10px 0}
+.card.m .ctr select{max-width:280px;margin:0 auto;display:block;text-align:center;text-align-last:center}
+.card.m .ctr input{max-width:280px;margin:0 auto;display:block}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:var(--ink)}
+input,select,textarea{
+  width:100%;
+  font:inherit;
+  font-size:.94rem;
+  color:var(--ink);
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-sm);
+  padding:10px 12px;
+  transition:border-color .18s,box-shadow .18s,background .18s
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--pri);
+  background:var(--card);
+  box-shadow:0 0 0 3px rgba(30,58,138,.12)
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+button{
+  font:inherit;
+  font-weight:600;
+  font-size:.92rem;
+  border-radius:var(--r-sm);
+  padding:10px 18px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  cursor:pointer;
+  transition:all .18s cubic-bezier(.4,0,.2,1);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  user-select:none
+}
+button:hover{
+  border-color:var(--pri);
+  color:var(--pri);
+  transform:translateY(-1px);
+  box-shadow:var(--sh-sm)
+}
+button:active{transform:translateY(0);box-shadow:none}
+button.p{
+  background:linear-gradient(135deg,var(--pri),#172554);
+  color:var(--on);
+  border-color:transparent;
+  box-shadow:0 2px 8px rgba(30,58,138,.25)
+}
+button.p:hover{
+  color:var(--on);
+  box-shadow:0 4px 14px rgba(30,58,138,.35);
+  filter:brightness(1.06)
+}
+button.on{
+  background:var(--pri);
+  color:var(--on);
+  border-color:transparent;
+  box-shadow:0 2px 8px rgba(30,58,138,.25)
+}
+button.link{
+  border:0;
+  background:none;
+  padding:6px 2px;
+  color:var(--err);
+  font-weight:500;
+  box-shadow:none;
+  display:inline-block
+}
+button.link:hover{
+  color:var(--err);
+  text-decoration:underline;
+  transform:none;
+  box-shadow:none
+}
+.msg{
+  padding:12px 16px;
+  border-radius:var(--r-sm);
+  margin:14px 0;
+  font-weight:600;
+  font-size:.9rem;
+  line-height:1.45;
+  box-shadow:var(--sh-sm)
+}
+.ok{
+  background:var(--succ-light);
+  color:var(--succ);
+  border:1px solid rgba(5,150,105,.25)
+}
+.bad{
+  background:var(--err-light);
+  color:var(--err);
+  border:1px solid rgba(220,38,38,.2)
+}
+.hide{display:none!important}
+.list-item{
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  transition:background .15s ease
+}
 .list-item:last-child{border:0}
-.list-item b{display:block}
-.mut{color:var(--mut);font-size:.88rem}
-.wide{overflow-x:auto;scrollbar-width:auto;scrollbar-color:var(--mut) var(--line);padding-bottom:4px}.wide::-webkit-scrollbar{height:12px}.wide::-webkit-scrollbar-track{background:var(--line);border-radius:6px}.wide::-webkit-scrollbar-thumb{background:var(--mut);border-radius:6px}
-.dt th.sortable{cursor:pointer;user-select:none}.dt th .si{opacity:.5;font-size:.85em;margin-left:5px}.dt th .sa{margin-left:5px;color:var(--pri)}.dt th.sortable:hover{color:var(--ink)}
-.wrap.wd{max-width:1100px}
-.wrap.wg{max-width:none}
-.gwrap{max-height:68vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.list-item b{display:block;font-size:.98rem;color:var(--ink);margin-bottom:2px}
+.mut{color:var(--mut);font-size:.86rem;line-height:1.45}
+.wide{
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--mut) var(--line);
+  padding-bottom:6px;
+  border-radius:var(--r-sm)
+}
+.wide::-webkit-scrollbar{height:8px}
+.wide::-webkit-scrollbar-track{background:var(--line);border-radius:4px}
+.wide::-webkit-scrollbar-thumb{background:var(--mut);border-radius:4px}
+.dt th.sortable{cursor:pointer;user-select:none;transition:color .15s}
+.dt th .si{opacity:.4;font-size:.85em;margin-left:5px}
+.dt th .sa{margin-left:5px;color:var(--pri)}
+.dt th.sortable:hover{color:var(--pri)}
+.wrap.wd{max-width:1240px}
+.wrap.wg{max-width:98vw}
+.gwrap{
+  max-height:70vh;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-sm)
+}
 .gt{border-collapse:separate;border-spacing:0;font-size:.82rem;width:max-content;min-width:100%}
 .gt th,.gt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;background:var(--card);text-align:left}
 .gt thead th{position:sticky;z-index:2}
-.gt thead tr:first-child th{top:0;height:32px;padding:0 8px;white-space:nowrap;color:var(--mut);font-weight:600}
+.gt thead tr:first-child th{top:0;height:34px;padding:0 10px;white-space:nowrap;color:var(--mut);font-weight:600;background:var(--mbg)}
 .gt thead tr:first-child th[data-s]{cursor:pointer;user-select:none}
 .gt thead tr:first-child th.ro{font-style:italic}
-.gt thead tr.gf th{top:32px;padding:2px}
-.gt .gf input,.gt .gf select{width:100%;min-width:0;padding:3px 5px;font-size:.78rem;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
-.gt th.rn,.gt td.rn{position:sticky;left:0;z-index:1;text-align:center;color:var(--mut);padding:0 6px;min-width:46px}
+.gt thead tr.gf th{top:34px;padding:3px;background:var(--mbg)}
+.gt .gf input,.gt .gf select{width:100%;min-width:0;padding:4px 6px;font-size:.78rem;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.gt th.rn,.gt td.rn{position:sticky;left:0;z-index:1;text-align:center;color:var(--mut);padding:0 8px;min-width:48px;background:var(--mbg)}
 .gt thead th.rn{z-index:3}
-.gt td input,.gt td select{width:100%;min-width:0;border:0;border-radius:0;background:transparent;padding:5px 6px;font-size:.82rem}
+.gt td input,.gt td select{width:100%;min-width:0;border:0;border-radius:0;background:transparent;padding:6px 8px;font-size:.82rem}
 .gt td input:focus,.gt td select:focus{outline:2px solid var(--pri);outline-offset:-2px;background:var(--card)}
-.gt td.ro{padding:5px 8px;color:var(--mut);white-space:nowrap;background:var(--bg)}
-.gt td.dirty{background:rgba(184,137,43,.32)}
-.gt td.inv{background:rgba(179,38,30,.32)}
-.langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px}
-.langbar button{padding:4px 12px;font-size:.85rem}
-.sm{padding:4px 10px;font-size:.82rem;margin:0}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.gt td.ro{padding:6px 10px;color:var(--mut);white-space:nowrap;background:var(--bg)}
+.gt td.dirty{background:rgba(217,119,6,.18)}
+.gt td.inv{background:rgba(220,38,38,.18)}
+.langbar{
+  display:inline-flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:4px;
+  background:var(--card);
+  padding:3px 4px;
+  border:1px solid var(--line);
+  border-radius:var(--r-pill);
+  box-shadow:var(--sh-sm);
+  margin-bottom:8px
+}
+.langbar span{font-size:.9rem;padding:0 4px}
+.langbar button{
+  padding:4px 12px;
+  font-size:.82rem;
+  border-radius:var(--r-pill);
+  border:none;
+  background:transparent;
+  color:var(--mut);
+  box-shadow:none
+}
+.langbar button.on{background:var(--pri);color:var(--on);box-shadow:0 1px 4px rgba(30,58,138,.2)}
+.sm{padding:5px 12px;font-size:.82rem;margin:0;border-radius:var(--r-sm)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tools select,.tools input[type=text]{width:auto;min-width:160px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
-.kpi b{display:block;font-size:1.6rem;color:var(--pri);line-height:1.3}
-.kpi span{font-size:.8rem;color:var(--mut);display:block;line-height:1.3}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;align-items:start;margin-bottom:14px}
+.tools select,.tools input[type=text],.tools input[type=date]{width:auto;min-width:160px}
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+  margin-bottom:16px
+}
+.kpi{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:12px 14px;
+  text-align:center;
+  box-shadow:var(--sh-sm);
+  transition:transform .18s,box-shadow .18s
+}
+.kpi:hover{transform:translateY(-1px);box-shadow:var(--sh-md)}
+.kpi b{display:block;font-size:1.55rem;color:var(--pri);font-weight:700;line-height:1.25;letter-spacing:-0.02em}
+.kpi span,.kpi .mut{font-size:.8rem;color:var(--mut);display:block;line-height:1.35;margin-top:4px;font-weight:500}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start;margin-bottom:16px}
 .dgrid .card{margin:0;min-width:0}
-.hb{display:grid;grid-template-columns:minmax(70px,38%) 1fr auto;gap:8px;align-items:center;margin:4px 0;font-size:.86rem}
+.hb{
+  display:grid;
+  grid-template-columns:minmax(80px,36%) 1fr auto;
+  gap:10px;
+  align-items:center;
+  margin:6px 0;
+  font-size:.86rem;
+  padding:3px 6px;
+  border-radius:var(--r-sm);
+  transition:background .15s
+}
+.hb:hover{background:var(--mbg)}
 .hb[data-anb]{cursor:pointer}
 .hb.sel .l{font-weight:700;color:var(--pri)}
-.hb .t{background:var(--bg);border-radius:6px;height:14px;overflow:hidden}
-.hb .t i{display:block;height:100%;border-radius:6px;min-width:2px}
-.hb .n{color:var(--mut);white-space:nowrap}
-.b1{background:var(--pri)}.b2{background:var(--acc)}.b3{background:#1f7a4d}
-.dt{width:100%;border-collapse:collapse;font-size:.85rem}
-.dt th,.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-.dt th{color:var(--mut);font-weight:600}
+.hb .t{background:var(--line);border-radius:var(--r-pill);height:11px;overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:var(--r-pill);min-width:2px;transition:width .4s ease}
+.hb .n{color:var(--mut);white-space:nowrap;font-size:.82rem;font-weight:600}
+.b1{background:linear-gradient(90deg,var(--pri),#3b82f6)}
+.b2{background:linear-gradient(90deg,var(--acc),#fbbf24)}
+.b3{background:linear-gradient(90deg,var(--succ),#34d399)}
+.dt{width:100%;border-collapse:collapse;font-size:.86rem}
+.dt th,.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dt th{color:var(--mut);font-weight:600;background:var(--mbg);font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
 .dt tr[data-anb]{cursor:pointer}
-.dt tr.sel{background:var(--mbg)}
-.pyr{display:grid;grid-template-columns:1fr 54px 1fr;gap:6px;align-items:center;margin:3px 0;font-size:.8rem}
-.pyr .L{display:flex;justify-content:flex-end;align-items:center;gap:4px}
-.pyr .R{display:flex;align-items:center;gap:4px}
-.pyr i{display:block;height:12px;border-radius:4px;min-width:2px}
-.pyr .c{text-align:center;color:var(--mut)}
-details{margin:6px 0}
-summary{cursor:pointer;font-weight:600}
+.dt tr.sel{background:var(--acc-light)}
+.dt tr:hover td{background:var(--mbg)}
+.pyr{display:grid;grid-template-columns:1fr 58px 1fr;gap:8px;align-items:center;margin:4px 0;font-size:.82rem}
+.pyr .L{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.pyr .R{display:flex;align-items:center;gap:6px}
+.pyr i{display:block;height:12px;border-radius:var(--r-pill);min-width:2px}
+.pyr .c{text-align:center;color:var(--mut);font-weight:600}
+details{margin:8px 0;padding:6px 0}
+summary{cursor:pointer;font-weight:600;color:var(--pri);padding:4px 0;user-select:none}
+summary:hover{text-decoration:underline}
 .priv .pii{display:none}
-#hGate{display:none;text-align:center;font-size:1.7rem;margin:18px 0 16px}
+#hGate{display:none;text-align:center;font-size:1.65rem;font-weight:800;margin:18px 0 16px;color:var(--pri);letter-spacing:-0.02em}
 body.gateMode #hGate{display:block}
 body.gateMode #hMain,body.gateMode #subMain{display:none}
 body.volMode #tA{display:none}
 body.adminOnly #tF,body.adminOnly #tL{display:none}
-.vbadge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.78rem;font-weight:600}
-.vbadge.on{background:rgba(31,122,77,.15);color:var(--ink)}.vbadge.off{background:rgba(179,38,30,.13);color:var(--err)}.vbadge.pend{background:rgba(184,137,43,.22);color:var(--ink)}
+.vbadge{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 10px;
+  border-radius:var(--r-pill);
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.02em
+}
+.vbadge.on{background:rgba(5,150,105,.14);color:#065f46;border:1px solid rgba(5,150,105,.2)}
+.vbadge.off{background:rgba(220,38,38,.12);color:#991b1b;border:1px solid rgba(220,38,38,.2)}
+.vbadge.pend{background:rgba(217,119,6,.14);color:#92400e;border:1px solid rgba(217,119,6,.25)}
 .tabs.wrapt{flex-wrap:wrap}.tabs.wrapt button{flex:1 1 auto}
-.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.pager button:disabled{opacity:.45;cursor:default}
-.wait{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:20px}
+.pager{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  flex-wrap:wrap
+}
+.pager button:disabled{opacity:.4;cursor:default}
+.wait{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(15,23,42,.6);
+  backdrop-filter:blur(6px);
+  padding:20px
+}
 .wait.on{display:flex}
-.wait .bx{background:var(--card);color:var(--ink);border-radius:14px;padding:22px 26px;text-align:center;max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,.35);line-height:1.5}
-.spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--pri);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}
+.wait .bx{
+  background:var(--card);
+  color:var(--ink);
+  border-radius:var(--r-xl);
+  padding:24px 28px;
+  text-align:center;
+  max-width:340px;
+  box-shadow:var(--sh-lg);
+  border:1px solid var(--line);
+  line-height:1.5;
+  animation:popIn .2s cubic-bezier(.16,1,.3,1)
+}
+.spin{
+  width:40px;
+  height:40px;
+  border:3.5px solid var(--line);
+  border-top-color:var(--pri);
+  border-radius:50%;
+  margin:0 auto 14px;
+  animation:spin .8s linear infinite
+}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media print{.wait{display:none!important}.tabs,.noprint,#vF,#vL,#aRec,#aLock,h1,.wrap>.sub,button{display:none!important}.wrap{max-width:none}.card,.kpi{break-inside:avoid}body{background:#fff}}
-.vfy{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:12px}
+@keyframes popIn{from{opacity:0;transform:scale(.95) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media print{
+  .wait{display:none!important}
+  .tabs,.noprint,#vF,#vL,#aRec,#aLock,h1,.wrap>.sub,button{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card,.kpi{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  body{background:#fff;color:#000}
+}
+.vfy{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  z-index:9000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(15,23,42,.6);
+  backdrop-filter:blur(6px);
+  padding:14px
+}
 .vfy.on{display:flex}
-.vfy .bx{background:var(--card);color:var(--ink);border-radius:14px;padding:18px 18px 14px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.vfy .bx h2{margin:0 0 8px}
-.vfy .mb{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--mbg)}
-.vfy .mb h3{margin:0 0 4px;font-size:.95rem;color:var(--pri)}
-.vfy .kv{display:grid;grid-template-columns:minmax(96px,38%) 1fr;gap:2px 10px;font-size:.88rem;margin:2px 0}
-.vfy .kv .k{color:var(--mut)}.vfy .kv .v{word-break:break-word}
-.vfy .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.vfy .bx{
+  background:var(--card);
+  color:var(--ink);
+  border-radius:var(--r-xl);
+  padding:20px 22px 16px;
+  width:100%;
+  max-width:580px;
+  max-height:92vh;
+  overflow-y:auto;
+  box-shadow:var(--sh-lg);
+  border:1px solid var(--line);
+  animation:popIn .2s cubic-bezier(.16,1,.3,1)
+}
+.vfy .bx h2{margin:0 0 10px}
+.vfy .mb{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:10px 0;background:var(--mbg)}
+.vfy .mb h3{margin:0 0 6px;font-size:.95rem;color:var(--pri);font-weight:700}
+.vfy .kv{display:grid;grid-template-columns:minmax(100px,36%) 1fr;gap:3px 12px;font-size:.88rem;margin:3px 0}
+.vfy .kv .k{color:var(--mut);font-weight:500}.vfy .kv .v{word-break:break-word}
+.vfy .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
 @media print{.vfy{display:none!important}}
-.fcard{border:2px solid var(--pri);border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink)}
-.fcard .fch{background:var(--pri);color:var(--on);padding:12px 14px}.fcard .fct{font-size:1.2rem;font-weight:700}.fcard .fcs{opacity:.9;font-size:.85rem}
-.fcard .fcv{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:12px;background:rgba(255,255,255,.22);font-size:.8rem}
-.fcard .fcb{padding:12px 14px}.fcard .fm{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}.fcard .fm h3{margin:0 0 4px;font-size:.95rem;color:var(--pri)}
-.fcard .fk{display:grid;grid-template-columns:minmax(96px,38%) 1fr;gap:2px 10px;font-size:.88rem;margin:2px 0}.fcard .fk .k{color:var(--mut)}.fcard .fk .v{word-break:break-word}
-#fcm .bx{max-width:620px}#fcm label{display:block;margin-top:10px}#fcm input{width:100%}
-@media print{body.cardprint .wrap{display:none!important}body.cardprint #fcm{position:static;display:block!important;background:none;padding:0}body.cardprint #fcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0}.fcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.fcard{
+  border:2px solid var(--pri);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:var(--sh-md)
+}
+.fcard .fch{
+  background:linear-gradient(135deg,#1e3a8a 0%,#172554 100%);
+  color:var(--on);
+  padding:14px 18px
+}
+.fcard .fct{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}
+.fcard .fcs{opacity:.9;font-size:.86rem;margin-top:2px}
+.fcard .fcv{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);font-size:.8rem;font-weight:600}
+.fcard .fcb{padding:14px 18px}
+.fcard .fm{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:10px 0;background:var(--mbg)}
+.fcard .fm h3{margin:0 0 6px;font-size:.95rem;color:var(--pri);font-weight:700}
+.fcard .fk{display:grid;grid-template-columns:minmax(100px,36%) 1fr;gap:3px 12px;font-size:.88rem;margin:3px 0}
+.fcard .fk .k{color:var(--mut);font-weight:500}.fcard .fk .v{word-break:break-word}
+#fcm .bx{max-width:640px}#fcm label{display:block;margin-top:10px}#fcm input{width:100%}
+@media print{
+  body.cardprint .wrap{display:none!important}
+  body.cardprint #fcm{position:static;display:block!important;background:none;padding:0}
+  body.cardprint #fcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0;border:none}
+  .fcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 body:not(.ctOn) #tC{display:none}
 body:not(.vfOn) #tV{display:none}
-.hsd{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:2px 10px;font-size:.88rem;margin:2px 0}
-.mth{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;margin:2px;border:1px solid var(--line)}
-.mth.paid{background:rgba(31,122,77,.18)}.mth.partial{background:rgba(184,137,43,.28)}.mth.due{background:rgba(179,38,30,.16)}.mth.adv{background:rgba(31,78,121,.18)}
-@media print{body.rcprint .wrap{display:none!important}body.rcprint #rcm{position:static;display:block!important;background:none;padding:0}body.rcprint #rcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0}.rcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.hsd{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:3px 12px;font-size:.88rem;margin:3px 0}
+.mth{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:var(--r-pill);
+  font-size:.78rem;
+  font-weight:600;
+  margin:2px;
+  border:1px solid var(--line)
+}
+.mth.paid{background:rgba(5,150,105,.16);color:#065f46;border-color:rgba(5,150,105,.25)}
+.mth.partial{background:rgba(217,119,6,.22);color:#92400e;border-color:rgba(217,119,6,.3)}
+.mth.due{background:rgba(220,38,38,.14);color:#991b1b;border-color:rgba(220,38,38,.25)}
+.mth.adv{background:rgba(30,58,138,.16);color:var(--pri);border-color:rgba(30,58,138,.25)}
+@media print{
+  body.rcprint .wrap{display:none!important}
+  body.rcprint #rcm{position:static;display:block!important;background:none;padding:0}
+  body.rcprint #rcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0;border:none}
+  .rcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#whoBar{
+  background:linear-gradient(135deg,var(--card),var(--mbg));
+  border-left:4px solid var(--pri);
+  padding:12px 16px;
+  margin-bottom:14px
+}
+#editBar{
+  background:var(--acc-light);
+  border-left:4px solid var(--acc);
+  padding:12px 16px;
+  margin-bottom:14px;
+  border-radius:var(--r-md)
+}
+#addM{
+  width:100%;
+  border:2px dashed var(--pri);
+  background:var(--pri-light);
+  color:var(--pri);
+  padding:13px 18px;
+  border-radius:var(--r-md);
+  font-weight:700;
+  margin-top:6px;
+  transition:all .2s ease
+}
+#addM:hover{
+  background:var(--pri);
+  color:var(--on);
+  border-style:solid;
+  transform:translateY(-1px);
+  box-shadow:var(--sh-md)
+}
+#send,#sendV{
+  padding:13px 20px;
+  font-size:1.02rem;
+  font-weight:700;
+  letter-spacing:.01em;
+  border-radius:var(--r-md)
+}
+.acts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center
+}
+
+/* Church Logo in Login Cards */
+.church-logo-wrap{
+  text-align:center;
+  margin:4px 0 16px;
+}
+.church-logo{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:50%;
+  box-shadow:var(--sh-md);
+  border:3px solid var(--card);
+  outline:2px solid var(--pri-light);
+  display:inline-block;
+  transition:transform .2s ease;
+}
+.church-logo:hover{
+  transform:scale(1.05);
+}
+
+/* Enhanced Emoji & Icon Sizing */
+.pwwrap{position:relative}
+.pwwrap input{padding-right:44px}
+.pw{-webkit-text-security:disc;text-security:disc}
+.pw.show{-webkit-text-security:none;text-security:none}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:34px;padding:0;margin:0;border:0;background:none;box-shadow:none;font-size:1.15rem;line-height:1;cursor:pointer;opacity:.55;min-height:0}
+.church-corner{
+  display:none;
+  position:absolute;
+  top:14px;
+  right:16px;
+  width:88px;
+  height:88px;
+  object-fit:cover;
+  border-radius:50%;
+  box-shadow:var(--sh-md);
+  border:2px solid var(--card);
+  outline:2px solid var(--pri-light);
+}
+.wrap{position:relative}
+body:not(.gateMode) .church-corner{display:block}
+body:not(.gateMode) h1{padding-right:100px;min-height:72px}
+@media(max-width:480px){.church-corner{width:72px;height:72px}body:not(.gateMode) h1{padding-right:84px;min-height:60px}}
+@media print{.church-corner{display:none!important}}
+.ico, .emoji, .icon{
+  font-size:1.55em;
+  line-height:1;
+  display:inline-block;
+  vertical-align:-0.12em;
+}
+.langbar span{
+  font-size:1.5rem;
+  padding:0 4px;
+}
+h2 .ico{
+  font-size:1.5rem;
+  line-height:1;
+}
+
+/* Anbiyam Dashboard Table & Border Boxes */
+.anbi-dt{
+  border-collapse:collapse;
+  width:100%;
+}
+.anbi-dt th{
+  font-weight:700!important;
+  padding:8px 10px;
+  font-size:.84rem;
+  border:1px solid var(--line);
+  text-align:center;
+  vertical-align:middle;
+}
+.anbi-dt td{
+  font-weight:400!important;
+  padding:8px 10px;
+  font-size:.86rem;
+  border:1px solid var(--line);
+}
+.anbi-dt tbody tr:hover td{
+  background:rgba(30,58,138,.03);
+}
+
+/* Families column border box */
+.anbi-dt th.th-grp-fam{
+  background:rgba(217,119,6,.1)!important;
+  color:var(--acc)!important;
+  font-weight:700!important;
+  border:2px solid var(--acc)!important;
+  text-align:center;
+  vertical-align:middle
+}
+.anbi-dt th.col-grp-fam,.anbi-dt td.col-grp-fam{
+  background:rgba(217,119,6,.025);
+  border-left:2px solid var(--acc)!important;
+  border-right:2px solid var(--acc)!important;
+  text-align:center
+}
+.anbi-dt tbody tr:last-child td.col-grp-fam,.anbi-dt tr.tot-row th.col-grp-fam{
+  border-bottom:2px solid var(--acc)!important;
+  border-left:2px solid var(--acc)!important;
+  border-right:2px solid var(--acc)!important;
+}
+
+/* Living column border box */
+.anbi-dt th.th-grp-liv{
+  background:rgba(5,150,105,.1)!important;
+  color:var(--succ)!important;
+  font-weight:700!important;
+  border:2px solid var(--succ)!important;
+  text-align:center;
+  vertical-align:middle
+}
+.anbi-dt th.col-grp-liv,.anbi-dt td.col-grp-liv{
+  background:rgba(5,150,105,.025);
+  border-left:2px solid var(--succ)!important;
+  border-right:2px solid var(--succ)!important;
+  text-align:center
+}
+.anbi-dt tbody tr:last-child td.col-grp-liv,.anbi-dt tr.tot-row th.col-grp-liv{
+  border-bottom:2px solid var(--succ)!important;
+  border-left:2px solid var(--succ)!important;
+  border-right:2px solid var(--succ)!important;
+}
+
+/* Gender Group border box */
+.anbi-dt th.th-grp-gender{
+  background:rgba(30,58,138,.1)!important;
+  color:var(--pri)!important;
+  font-weight:700!important;
+  border:2px solid var(--pri)!important;
+  text-align:center
+}
+.anbi-dt th.col-grp-gender,.anbi-dt td.col-grp-gender{
+  background:rgba(30,58,138,.025);
+  text-align:center
+}
+.anbi-dt thead tr th.col-grp-gender{
+  border-bottom:2px solid var(--pri)!important;
+  border-top:2px solid var(--pri)!important;
+  font-weight:700!important;
+}
+.anbi-dt tr th.col-grp-gender:first-of-type,.anbi-dt tr td.col-grp-gender-first,.anbi-dt tr th.col-grp-gender-first{
+  border-left:2px solid var(--pri)!important
+}
+.anbi-dt tr th.col-grp-gender:nth-of-type(3),.anbi-dt tr td.col-grp-gender-last,.anbi-dt tr th.col-grp-gender-last{
+  border-right:2px solid var(--pri)!important
+}
+.anbi-dt tbody tr:last-child td.col-grp-gender,.anbi-dt tr.tot-row th.col-grp-gender{
+  border-bottom:2px solid var(--pri)!important;
+}
+
+/* Age Group border box */
+.anbi-dt th.th-grp-age{
+  background:rgba(217,119,6,.1)!important;
+  color:var(--acc)!important;
+  font-weight:700!important;
+  border:2px solid var(--acc)!important;
+  text-align:center
+}
+.anbi-dt th.col-grp-age,.anbi-dt td.col-grp-age{
+  background:rgba(217,119,6,.025);
+  text-align:center
+}
+.anbi-dt thead tr th.col-grp-age{
+  border-bottom:2px solid var(--acc)!important;
+  border-top:2px solid var(--acc)!important;
+  font-weight:700!important;
+}
+.anbi-dt tr th.col-grp-age:nth-of-type(4),.anbi-dt tr td.col-grp-age-first,.anbi-dt tr th.col-grp-age-first{
+  border-left:2px solid var(--acc)!important
+}
+.anbi-dt tr th.col-grp-age:last-of-type,.anbi-dt tr td.col-grp-age-last,.anbi-dt tr th.col-grp-age-last{
+  border-right:2px solid var(--acc)!important
+}
+.anbi-dt tbody tr:last-child td.col-grp-age,.anbi-dt tr.tot-row th.col-grp-age{
+  border-bottom:2px solid var(--acc)!important;
+}
+
+.anbi-dt tbody tr:last-child td{
+  border-bottom:2px solid var(--line)
+}
+.anbi-dt tr.tot-row th{
+  border-top:2px solid var(--line);
+  border-bottom:2px solid var(--line);
+  background:var(--mbg);
+}
+
+/* Paired horizontal graph bars per Anbiyam */
+.hb.pair{
+  display:grid;
+  grid-template-columns:minmax(80px,32%) 1fr;
+  gap:10px;
+  align-items:center;
+  margin:6px 0;
+  padding:6px 8px;
+  border-radius:var(--r-sm);
+  border-bottom:1px solid var(--line);
+  transition:background .15s ease
+}
+.hb.pair:last-child{border-bottom:none}
+.hb.pair:hover{background:var(--mbg)}
+.hb.pair .l{font-weight:600;font-size:.88rem;line-height:1.35}
+.hb.pair .bars{display:flex;flex-direction:column;gap:3px;width:100%}
+.hb.pair .bar-line{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.hb.pair .bar-line .t{background:var(--line);border-radius:var(--r-pill);height:9px;overflow:hidden}
+.hb.pair .bar-line .t i{display:block;height:100%;border-radius:var(--r-pill);min-width:2px;transition:width .4s ease}
+.hb.pair .bar-line .n{color:var(--mut);font-size:.78rem;font-weight:600;min-width:76px;text-align:right;white-space:nowrap}
+
+/* Matrix Table Styling */
+.fmatrix{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0}
+.fmatrix th,.fmatrix td{padding:8px 10px;border:1px solid var(--line);text-align:left}
+.fmatrix th{background:var(--mbg);color:var(--pri);font-weight:700;font-size:.8rem;white-space:nowrap}
+.fmatrix tr:nth-child(even) td{background:rgba(0,0,0,0.015)}
+
+@media print{
+  body.matrixprint .fcard-items{display:none!important}
+  body.matrixprint .fmatrix-print-only,body.matrixprint .fmatrix-wrap{display:block!important}
+  body:not(.matrixprint) .fmatrix-print-only{display:none!important}
+  .fmatrix{width:100%;border-collapse:collapse;font-size:11px}
+  .fmatrix th,.fmatrix td{border:1px solid #444!important;padding:4px 6px;text-align:left}
+  .fmatrix th{background:#eee!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body class="gateMode">
 <div class="wrap">
-<div class="langbar noprint" role="group" aria-label="மொழி / Language"><span aria-hidden="true">🌐</span><button id="lTa" type="button" class="on">தமிழ்</button><button id="lEn" type="button">English</button></div>
+<img src="Church.jpg" alt="Sentharapatti Parish Church" class="church-corner noprint"><div class="langbar noprint" role="group" aria-label="மொழி / Language"><span aria-hidden="true">🌐</span><button id="lTa" type="button" class="on">தமிழ்</button><button id="lEn" type="button">English</button></div>
 <h1 id="hGate">Sentharapatti Parish Family</h1>
 <h1 id="hMain">எங்கள் பங்கு – குடும்பத் தகவல் பதிவு</h1>
 <p class="sub" id="subMain">உங்கள் குடும்பத்தின் விவரங்களை நிரப்பி சமர்ப்பிக்கவும்.</p>
-<div id="cardView" class="hide"><div id="cvBody"></div><div class="acts noprint" style="margin-top:12px"><button id="cvPrint" type="button">அச்சிடு / PDF</button></div></div>
+<div id="cardView" class="hide"><div id="cvBody"></div><div class="acts noprint" style="margin-top:14px"><button id="cvTog" type="button" class="sm">📇 அட்டைப் பார்வை</button><button id="cvPrint" type="button" class="p">அச்சிடு / PDF</button><button id="cvPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button></div></div>
 <div id="gate" class="card">
-<h2>தன்னார்வலர் உள்நுழைவு</h2>
+<div class="church-logo-wrap"><img src="Church.jpg" alt="Sentharapatti Parish Church" class="church-logo"></div>
+<h2><span class="ico">👤</span> தன்னார்வலர் உள்நுழைவு</h2>
 <p class="mut" style="margin:0 0 4px">அலைபேசி எண்ணையும் கடவுச்சொல்லையும் உள்ளிட்டு உள்நுழையவும். கணக்கு இல்லையெனில் நிர்வாகியைத் தொடர்பு கொள்ளவும்.</p>
 <label for="gMob">அலைபேசி எண்</label>
-<input id="gMob" type="tel" inputmode="numeric" autocomplete="username">
+<input id="gMob" type="tel" inputmode="numeric" autocomplete="off">
 <label for="gPw">கடவுச்சொல்</label>
-<input id="gPw" type="password" autocomplete="current-password">
+<input id="gPw" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div id="gMsg"></div>
 <button id="gLogin" class="p" type="button" style="width:100%;margin-top:12px">உள்நுழை</button>
-<button id="gAdmin" class="link" type="button" style="margin-top:10px;color:var(--mut)">நிர்வாகி உள்நுழைவு</button>
+<button id="gAdmin" class="link" type="button" style="margin-top:10px;color:var(--mut)">🔐 நிர்வாகி உள்நுழைவு</button>
 </div>
 <div id="app" class="hide">
-<div id="whoBar" class="card noprint hide"><div class="hd" style="align-items:center"><span>👤 <b id="whoName"></b></span><span><button id="vPwOpen" class="sm" type="button">🔑 கடவுச்சொல் மாற்று</button> <button id="vOut" class="sm" type="button">வெளியேறு</button></span></div></div>
-<div id="vpCard" class="card noprint hide"><h2>கடவுச்சொல் மாற்று</h2>
-<label for="vpCur">தற்போதைய கடவுச்சொல்</label><input id="vpCur" type="password" autocomplete="current-password">
-<label for="vpNew">புதிய கடவுச்சொல்</label><input id="vpNew" type="password" autocomplete="new-password">
-<label for="vpNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="vpNew2" type="password" autocomplete="new-password">
+<div id="whoBar" class="card noprint hide"><div class="hd" style="align-items:center"><span><span class="ico">👤</span> <b id="whoName"></b></span><span><button id="vPwOpen" class="sm" type="button"><span class="ico">🔑</span> கடவுச்சொல் மாற்று</button> <button id="vOut" class="sm" type="button"><span class="ico">🚪</span> வெளியேறு</button></span></div></div>
+<div id="vpCard" class="card noprint hide"><h2><span class="ico">🔑</span> கடவுச்சொல் மாற்று</h2>
+<label for="vpCur">தற்போதைய கடவுச்சொல்</label><input id="vpCur" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="vpNew">புதிய கடவுச்சொல்</label><input id="vpNew" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="vpNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="vpNew2" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div id="vpMsg"></div>
 <button id="vpBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 <button id="vpCancel" class="link" type="button" style="margin-top:8px;color:var(--mut)">ரத்து செய்</button></div>
 <div class="tabs">
-<button id="tF" class="on" type="button">புதிய பதிவு</button>
-<button id="tL" type="button">என் பதிவுகள் (<span id="cnt">0</span>)</button>
-<button id="tA" type="button">நிர்வாகி</button>
-<button id="tV" type="button">✔ சரிபார்ப்பு</button>
-<button id="tC" type="button">💰 பங்களிப்புகள்</button>
+<button id="tF" class="on" type="button"><span class="ico">📝</span> புதிய பதிவு</button>
+<button id="tL" type="button"><span class="ico">📂</span> என் பதிவுகள் (<span id="cnt">0</span>)</button>
+<button id="tA" type="button"><span class="ico">🔐</span> நிர்வாகி</button>
+<button id="tV" type="button"><span class="ico">✔</span> சரிபார்ப்பு</button>
+<button id="tC" type="button"><span class="ico">💰</span> பங்களிப்புகள்</button>
 </div>
 
 <div id="vF">
 <div id="editBar" class="card hide"><b id="editName"></b><br><button id="cancelEdit" type="button" style="margin-top:8px">ரத்து செய்</button> <button id="delFam" class="link" type="button" style="margin-left:12px">இந்தப் பதிவை நீக்கு</button></div>
 
 <div class="card">
-<h2>குடும்ப விவரங்கள்</h2>
+<h2><span class="ico">👥</span> குடும்ப விவரங்கள்</h2>
 <label for="anbiyam">உங்கள் குடும்பம் எந்த அன்பியத்தைச் சேர்ந்தது?</label>
 <select id="anbiyam"><option value="">தேர்வு செய்க</option></select>
 <label for="head">குடும்பத் தலைவரின் பெயர்</label>
@@ -206,18 +894,18 @@ body:not(.vfOn) #tV{display:none}
 <div id="vA" class="hide">
 <div id="aMsg"></div>
 <div class="card" id="aLock">
-<h2>நிர்வாகி உள்நுழைவு</h2>
+<div class="church-logo-wrap"><img src="Church.jpg" alt="Sentharapatti Parish Church" class="church-logo"></div>
+<h2><span class="ico">🔐</span> நிர்வாகி உள்நுழைவு</h2>
 <label for="apw">கடவுச்சொல்</label>
-<input id="apw" type="password" autocomplete="off">
+<input id="apw" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button id="alogin" class="p" type="button" style="width:100%;margin-top:12px">உள்நுழை</button>
 <button id="aBack" class="link" type="button" style="margin-top:10px;color:var(--mut)">← தன்னார்வலர் உள்நுழைவு</button>
 </div>
 <div id="aBody" class="hide">
-<div class="tabs noprint wrapt"><button id="sE" class="on" type="button">இன்றைய நிகழ்வுகள்</button><button id="sA" type="button">பதிவுகள்</button><button id="sG" type="button">அட்டவணைப் பார்வை</button><button id="sD" type="button">டாஷ்போர்டு</button><button id="sH" type="button">உள்நுழைவு வரலாறு</button><button id="sV" type="button">தன்னார்வலர்கள்</button><button id="sN" type="button">அன்பியங்கள்</button><button id="sK" type="button">சரிபார்ப்பு ஒதுக்கீடு</button><button id="sB" type="button">நீக்கப்பட்டவை</button><button id="sC" type="button">மாற்றப் பதிவு</button><button id="alogout" type="button">வெளியேறு</button></div>
+<div class="tabs noprint wrapt"><button id="sE" class="on" type="button"><span class="ico">📅</span> இன்றைய நிகழ்வுகள்</button><button id="sA" type="button"><span class="ico">📋</span> பதிவுகள்</button><button id="sG" type="button"><span class="ico">📑</span> அட்டவணைப் பார்வை</button><button id="sD" type="button"><span class="ico">📊</span> டாஷ்போர்டு</button><button id="sH" type="button"><span class="ico">🕒</span> உள்நுழைவு வரலாறு</button><button id="sV" type="button"><span class="ico">🤝</span> தன்னார்வலர்கள்</button><button id="sN" type="button"><span class="ico">⛪</span> அன்பியங்கள்</button><button id="sK" type="button"><span class="ico">✅</span> சரிபார்ப்பு ஒதுக்கீடு</button><button id="sB" type="button"><span class="ico">🗑️</span> நீக்கப்பட்டவை</button><button id="sC" type="button"><span class="ico">📜</span> மாற்றப் பதிவு</button><button id="alogout" type="button"><span class="ico">🚪</span> வெளியேறு</button></div>
 <div id="aRec" class="hide">
 <div class="card">
-<h2>அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
-<div id="aBy" class="mut" style="margin:8px 0"></div>
+<h2><span class="ico">📋</span> அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
 <div id="aStat" class="mut" style="margin:0 0 8px"></div>
 <div class="tools noprint" style="margin-bottom:8px"><select id="aVer" aria-label="சரிபார்ப்பு நிலை"><option value="">அனைத்தும்</option><option value="Pending">சரிபார்ப்பு நிலுவை</option><option value="Verified">சரிபார்க்கப்பட்டது</option></select><select id="aAnbF" aria-label="அன்பியம்"><option value="">எல்லா அன்பியங்களும்</option></select></div>
 <div class="tools noprint"><input id="aq" type="text" placeholder="பெயர் / அன்பியம் / எண் மூலம் தேடுக" style="flex:1 1 200px"><button id="aSearch" type="button" class="sm">தேடு</button></div>
@@ -226,9 +914,9 @@ body:not(.vfOn) #tV{display:none}
 <button id="adl" type="button" style="width:100%;margin-top:12px">CSV பதிவிறக்கம்</button>
 </div>
 <div class="card noprint"><details><summary>கடவுச்சொல்லை மாற்று</summary>
-<label for="pwCur">தற்போதைய கடவுச்சொல்</label><input id="pwCur" type="password" autocomplete="off">
-<label for="pwNew">புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)</label><input id="pwNew" type="password" autocomplete="new-password">
-<label for="pwNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="pwNew2" type="password" autocomplete="new-password">
+<label for="pwCur">தற்போதைய கடவுச்சொல்</label><input id="pwCur" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="pwNew">புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)</label><input id="pwNew" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="pwNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="pwNew2" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div id="pwMsg"></div>
 <button id="pwBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 </details></div>
@@ -236,7 +924,7 @@ body:not(.vfOn) #tV{display:none}
 <div id="aGrid" class="hide"></div>
 <div id="aAsg" class="hide"></div>
 <div id="aVol" class="hide">
-<div class="card"><div class="hd"><h2>தன்னார்வலர்கள் (<span id="vcnt">0</span>)</h2><button id="vRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div class="card"><div class="hd"><h2><span class="ico">🤝</span> தன்னார்வலர்கள் (<span id="vcnt">0</span>)</h2><button id="vRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <div id="vMsg"></div>
 <details><summary>+ புதிய தன்னார்வலரைச் சேர்க்க</summary>
 <label for="vName">பெயர்</label><input id="vName" autocomplete="off">
@@ -251,12 +939,12 @@ body:not(.vfOn) #tV{display:none}
 <div id="vList"></div></div>
 
 </div>
-<div id="aHist" class="hide"><div class="card"><div class="hd"><h2>உள்நுழைவு வரலாறு</h2><span class="tools"><select id="vlWho" aria-label="உள்நுழைவு வரலாறு"><option value="">அனைவரும்</option><option value="admin">நிர்வாகி</option><option value="vol">தன்னார்வலர்கள்</option></select><button id="lRef" type="button" class="sm">⟳ புதுப்பி</button><button id="vlCsv" type="button" class="sm">CSV</button></span></div>
+<div id="aHist" class="hide"><div class="card"><div class="hd"><h2><span class="ico">🕒</span> உள்நுழைவு வரலாறு</h2><span class="tools"><select id="vlWho" aria-label="உள்நுழைவு வரலாறு"><option value="">அனைவரும்</option><option value="admin">நிர்வாகி</option><option value="vol">தன்னார்வலர்கள்</option></select><button id="lRef" type="button" class="sm">⟳ புதுப்பி</button><button id="vlCsv" type="button" class="sm">CSV</button></span></div>
 <p class="mut" style="margin:0 0 8px">நேரம் / அலைபேசி / பெயர் தலைப்பைத் தொட்டால் வரிசைப்படுத்தலாம். சமீபத்திய 1000 பதிவுகள் வரை.</p>
 <div id="vLog"></div></div></div>
-<div id="aToday"><div class="card"><div class="hd"><h2>இன்றைய நிகழ்வுகள்</h2><button id="eRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div id="aToday"><div class="card"><div class="hd"><h2><span class="ico">📅</span> இன்றைய நிகழ்வுகள்</h2><button id="eRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <p class="mut" id="eDate" style="margin:0 0 8px"></p><div id="eBody"></div></div></div>
-<div id="aAnb" class="hide"><div class="card"><div class="hd"><h2>அன்பியங்கள் (<span id="ncnt">0</span>)</h2><button id="nRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div id="aAnb" class="hide"><div class="card"><div class="hd"><h2><span class="ico">⛪</span> அன்பியங்கள் (<span id="ncnt">0</span>)</h2><button id="nRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <p class="mut" style="margin:0 0 8px">செயலிழக்கச் செய்தால் புதிய பதிவுகளில் அந்தப் பெயர் தோன்றாது; ஏற்கனவே உள்ள பதிவுகள் மாறாது.</p>
 <div id="nMsg"></div>
 <details style="margin-bottom:10px"><summary>+ புதிய அன்பியத்தைச் சேர்க்க</summary>
@@ -264,10 +952,10 @@ body:not(.vfOn) #tV{display:none}
 <label for="nEn">ஆங்கிலப் பெயர் (விருப்பம்)</label><input id="nEn" autocomplete="off">
 <button id="nAdd" type="button" style="width:100%;margin-top:10px">அன்பியத்தைச் சேர்</button></details>
 <div id="nOrph"></div><div id="nList"></div></div></div>
-<div id="aBin" class="hide"><div class="card"><div class="hd"><h2>நீக்கப்பட்ட பதிவுகள்</h2><button id="bRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div id="aBin" class="hide"><div class="card"><div class="hd"><h2><span class="ico">🗑️</span> நீக்கப்பட்ட பதிவுகள்</h2><button id="bRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <p class="mut" style="margin:0 0 8px">நீக்கப்பட்ட பதிவுகள் இங்கே சேமிக்கப்படும். 'மீட்டெடு' என்பதை அழுத்தினால் அவை மீண்டும் பதிவுகள் பட்டியலுக்கு வரும்.</p>
 <div id="bMsg"></div><div id="bList"></div></div></div>
-<div id="aLog" class="hide"><div class="card"><h2>மாற்றப் பதிவு</h2>
+<div id="aLog" class="hide"><div class="card"><h2><span class="ico">📜</span> மாற்றப் பதிவு</h2>
 <p class="mut" style="margin:0 0 8px">யார், எந்தப் பதிவை, எப்போது திருத்தினார் / நீக்கினார் என்பதை இங்கே காணலாம்.</p>
 <div id="cMsg"></div>
 <div class="tools"><input id="cq" type="text" placeholder="பெயர் / நபர் / செயல் மூலம் தேடுக" style="flex:1 1 200px"><button id="cSearch" type="button" class="sm">தேடு</button></div>
@@ -286,26 +974,30 @@ body:not(.vfOn) #tV{display:none}
 </div>
 <div id="dKpi" class="kpis"></div>
 <div class="dgrid">
-<div class="card"><div class="hd"><h2>அன்பியம் வாரியாக</h2><button type="button" class="sm noprint" data-exp="anbi">CSV</button></div><div id="dAnbi"></div></div>
-<div class="card"><h2>பதிவு போக்கு &amp; குடும்ப அளவு</h2><div id="dTrend"></div></div>
+<div class="card"><h2><span class="ico">📊</span> அன்பியம் வாரியாக</h2><div id="dAnbi"></div></div>
+<div class="card"><h2><span class="ico">📈</span> பதிவு போக்கு &amp; குடும்ப அளவு</h2><div id="dTrend"></div></div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="hd"><h2><span class="ico">📊</span> அன்பியம் சுருக்க அட்டவணை</h2><button type="button" class="sm noprint" data-exp="anbi">CSV</button></div>
+<div id="dAnbiTable"></div>
 </div>
 <div class="dgrid">
-<div class="card"><h2>வயது வாரியாக</h2><div id="dAge"></div></div>
-<div class="card"><h2>திருமண நிலை &amp; பாலினம்</h2><div id="dMar"></div></div>
+<div class="card"><h2><span class="ico">⏳</span> வயது வாரியாக</h2><div id="dAge"></div></div>
+<div class="card"><h2><span class="ico">💍</span> திருமண நிலை &amp; பாலினம்</h2><div id="dMar"></div></div>
 </div>
-<div class="card"><h2>அருட்சாதனங்கள்</h2><div id="dSac"></div></div>
-<div class="card pii"><div class="hd"><h2>அருட்சாதன நிலுவைப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="gap">CSV</button></div>
+<div class="card"><h2><span class="ico">🕊️</span> அருட்சாதனங்கள்</h2><div id="dSac"></div></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">⚠️</span> அருட்சாதன நிலுவைப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="gap">CSV</button></div>
 <div class="tools noprint"><label style="margin:0;font-weight:400">புது நன்மை வயது ≥ <input id="dFC" type="number" min="0" max="30" value="9" style="width:70px;display:inline-block"></label>
 <label style="margin:0;font-weight:400">உறுதி பூசுதல் வயது ≥ <input id="dCF" type="number" min="0" max="40" value="14" style="width:70px;display:inline-block"></label></div>
 <div id="dGapB"></div></div>
-<div class="card pii"><div class="hd"><h2>வரவிருக்கும் நிகழ்வுகள்</h2><button type="button" class="sm noprint" data-exp="ev">CSV</button></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🎉</span> வரவிருக்கும் நிகழ்வுகள்</h2><button type="button" class="sm noprint" data-exp="ev">CSV</button></div>
 <div class="tools noprint"><select id="dEvW" aria-label="காலம்"><option value="0">இன்று மட்டும்</option><option value="7" selected>அடுத்த 7 நாட்கள்</option><option value="30">அடுத்த 30 நாட்கள்</option><option value="60">அடுத்த 60 நாட்கள்</option><option value="90">அடுத்த 90 நாட்கள்</option><option value="month">இந்த மாதம்</option></select></div>
 <div id="dEvB"></div></div>
-<div class="card pii"><div class="hd"><h2>தரவுத் தர சோதனை</h2><button type="button" class="sm noprint" data-exp="q">CSV</button></div><div id="dQB"></div></div>
-<div class="card pii"><div class="hd"><h2>உறுப்பினர் தேடல்</h2><button type="button" class="sm noprint" data-exp="s">CSV</button></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🔍</span> தரவுத் தர சோதனை</h2><button type="button" class="sm noprint" data-exp="q">CSV</button></div><div id="dQB"></div></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🔎</span> உறுப்பினர் தேடல்</h2><button type="button" class="sm noprint" data-exp="s">CSV</button></div>
 <div class="tools noprint"><select id="dSa" aria-label="அன்பியம்"><option value="">எல்லா அன்பியங்களும்</option></select><input id="dSq" type="text" placeholder="பெயர் / தலைவர் / அன்பியம் / முகவரி / எண்" style="flex:1 1 220px"></div>
 <div id="dSB"></div></div>
-<div class="card pii"><div class="hd"><h2>குடும்பப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="fam">CSV</button></div><div id="dFamB"></div></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🏠</span> குடும்பப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="fam">CSV</button></div><div id="dFamB"></div></div>
 </div>
 
 </div>
@@ -352,7 +1044,7 @@ body:not(.vfOn) #tV{display:none}
 <div class="acts" style="justify-content:flex-start"><button id="fcWa" type="button" class="p">WhatsApp</button><button id="fcSms" type="button">SMS</button><button id="fcCopy" type="button">இணைப்பை நகலெடு</button></div>
 </div>
 <p class="mut" style="margin:10px 0 0">இந்த இணைப்பை வைத்திருப்பவர் இந்தக் குடும்ப அட்டையைப் பார்க்கலாம். இணைப்பு நீங்கள் தேர்ந்தெடுத்த நாட்கள் வரை மட்டுமே செயல்படும். புதிய இணைப்பு உருவாக்கினால் பழைய இணைப்பு செயலிழக்கும்.</p>
-<div class="acts"><button id="fcPrint" type="button">அச்சிடு / PDF</button><button id="fcClose" type="button">மூடு</button></div>
+<div class="acts"><button id="fcTog" type="button" class="sm">📇 அட்டைப் பார்வை</button><button id="fcPrint" type="button" class="p">அச்சிடு / PDF</button><button id="fcPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button><button id="fcClose" type="button">மூடு</button></div>
 </div></div></div>
 <script>
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyKYCMPdSyP4c3ETLxaGQ1iJb2ZDgXqYCmP3ztRomLNF3ljXjarDKIjAlR4V6I5AirDzw/exec";
@@ -639,7 +1331,6 @@ function verBadge(f){var v=f.ver==="Verified";return'<span class="vbadge '+(v?'o
 function renderAdmin(){
   var c=PG.counts;
   $("acnt").textContent=c.all;
-  $("aBy").innerHTML=PG.by.length?'<div><b>சேகரிப்பவர் வாரியாக:</b></div>'+PG.by.map(function(x){return'<div>'+esc(x[0])+' – '+x[1]+'</div>'}).join(""):"";
   $("aStat").textContent="சரிபார்ப்பு நிலுவை: "+c.pending+" · சரிபார்க்கப்பட்டது: "+c.verified;
   $("alist").innerHTML=pageFams.length?pageFams.map(function(f){
     var ms=f.members||[],dead=ms.filter(function(x){return x.status===DEAD}).length,v=f.ver==="Verified";
@@ -815,25 +1506,68 @@ function renderKpi(){
 }
 
 function renderAnbi(){
-  var st={},blank=function(){return{f:0,m:0,l:0,d:0,c:0,s:0}};
+  var st={},blank=function(){return{f:0,m:0,l:0,male:0,female:0,other:0,c:0,ad:0,s:0}};
   anbList().forEach(function(n){st[n]=blank()});
   fams.forEach(function(f){
     var a=akey(f)||"—",o=st[a]||(st[a]=blank());o.f++;
-    (f.members||[]).forEach(function(m){o.m++;if(m.status===DEAD){o.d++;return}o.l++;var b=pd(m.dob);if(b){var g=ageOf(b,T);if(g>=0&&g<=12)o.c++;if(g>=60)o.s++}});
+    (f.members||[]).forEach(function(m){
+      o.m++;
+      if(m.status===DEAD)return;
+      o.l++;
+      if(m.gender==="ஆண்")o.male++;
+      else if(m.gender==="பெண்")o.female++;
+      else o.other++;
+
+      var b=pd(m.dob);
+      if(b){
+        var g=ageOf(b,T);
+        if(g>=0&&g<=12)o.c++;
+        else if(g>=60)o.s++;
+        else o.ad++;
+      }else{
+        o.ad++;
+      }
+    });
   });
-  var ks=Object.keys(st),mx=Math.max.apply(null,ks.map(function(k){return st[k].m}).concat([1])),rows=[],tot=blank(),out=[];
-  ks.forEach(function(k){var kk=k==="—"?null:k;rows.push({l:k==="—"?k:anbNameOf(k),v:st[k].m,t:st[k].m+" உறுப்பினர்",k:kk,c:"b1"});rows.push({l:"",v:st[k].f,t:st[k].f+" குடும்பம்",k:kk,c:"b2"})});
-  var h='<p class="mut">நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).</p>'+hb(rows,mx);
-  h+='<div class="wide" style="margin-top:12px"><table class="dt"><thead><tr><th>அன்பியம்</th><th>குடும்பங்கள்</th><th>உறுப்பினர்</th><th>உயிருடன்</th><th>இறந்தவர்</th><th>குழந்தைகள் 0–12</th><th>முதியோர் 60+</th></tr></thead><tbody>';
+  var ks=Object.keys(st),mx=Math.max.apply(null,ks.map(function(k){return st[k].l}).concat([1])),tot=blank(),out=[];
+  var pairs=ks.map(function(k){
+    var kk=k==="—"?null:k,o=st[k];
+    return '<div class="hb pair'+(kk&&kk===dashAnb?' sel':'')+'"'+(kk!=null?' data-anb="'+encodeURIComponent(kk)+'"':'')+'>'
+      +'<div class="l">'+esc(k==="—"?k:anbNameOf(k))+'</div>'
+      +'<div class="bars">'
+        +'<div class="bar-line"><div class="t"><i class="b1" style="width:'+Math.round(o.l*100/mx)+'%"></i></div><div class="n">'+o.l+' '+tx("உறுப்பினர்")+'</div></div>'
+        +'<div class="bar-line"><div class="t"><i class="b2" style="width:'+Math.round(o.f*100/mx)+'%"></i></div><div class="n">'+o.f+' '+tx("குடும்பம்")+'</div></div>'
+      +'</div></div>';
+  }).join("");
+  var h='<p class="mut">'+tx("நீலம் = உயிருடன் உள்ள உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).")+'</p>'+pairs;
+  var th='<div class="wide"><table class="dt anbi-dt"><thead>'
+    +'<tr><th rowspan="2">'+tx("அன்பியம்")+'</th>'
+    +'<th rowspan="2" class="th-grp-fam">'+tx("குடும்பங்கள்")+'</th>'
+    +'<th rowspan="2" class="th-grp-liv">'+tx("உயிருடன்")+'</th>'
+    +'<th colspan="3" class="th-grp-gender">'+tx("பாலினம்")+'</th>'
+    +'<th colspan="3" class="th-grp-age">'+tx("வயதுப் பிரிவு")+'</th></tr>'
+    +'<tr><th class="col-grp-gender col-grp-gender-first">'+tx("ஆண்")+'</th><th class="col-grp-gender">'+tx("பெண்")+'</th><th class="col-grp-gender col-grp-gender-last">'+tx("மற்றவை")+'</th>'
+    +'<th class="col-grp-age col-grp-age-first">'+tx("குழந்தைகள் 0–12")+'</th><th class="col-grp-age">'+tx("பெரியவர் 13–59")+'</th><th class="col-grp-age col-grp-age-last">'+tx("முதியோர் 60+")+'</th></tr>'
+    +'</thead><tbody>';
   ks.forEach(function(k){
     var o=st[k];for(var q in o)tot[q]+=o[q];
-    out.push([k==="—"?k:anbNameOf(k),o.f,o.m,o.l,o.d,o.c,o.s]);
-    h+='<tr'+(k!=="—"?' data-anb="'+encodeURIComponent(k)+'"':'')+((k===dashAnb)?' class="sel"':'')+'><td>'+esc(k==="—"?k:anbNameOf(k))+'</td><td>'+o.f+'</td><td>'+o.m+'</td><td>'+o.l+'</td><td>'+o.d+'</td><td>'+o.c+'</td><td>'+o.s+'</td></tr>';
+    out.push([k==="—"?k:anbNameOf(k),o.f,o.l,o.male,o.female,o.other,o.c,o.ad,o.s]);
+    th+='<tr'+(k!=="—"?' data-anb="'+encodeURIComponent(k)+'"':'')+((k===dashAnb)?' class="sel"':'')+'>'
+      +'<td>'+esc(k==="—"?k:anbNameOf(k))+'</td>'
+      +'<td class="col-grp-fam">'+o.f+'</td>'
+      +'<td class="col-grp-liv">'+o.l+'</td>'
+      +'<td class="col-grp-gender col-grp-gender-first">'+o.male+'</td><td class="col-grp-gender">'+o.female+'</td><td class="col-grp-gender col-grp-gender-last">'+o.other+'</td>'
+      +'<td class="col-grp-age col-grp-age-first">'+o.c+'</td><td class="col-grp-age">'+o.ad+'</td><td class="col-grp-age col-grp-age-last">'+o.s+'</td></tr>';
   });
-  h+='<tr><th>மொத்தம்</th><th>'+tot.f+'</th><th>'+tot.m+'</th><th>'+tot.l+'</th><th>'+tot.d+'</th><th>'+tot.c+'</th><th>'+tot.s+'</th></tr></tbody></table></div>';
-  out.push(["மொத்தம்",tot.f,tot.m,tot.l,tot.d,tot.c,tot.s]);
-  X.anbi={h:["அன்பியம்","குடும்பங்கள்","உறுப்பினர்","உயிருடன்","இறந்தவர்","குழந்தைகள் 0-12","முதியோர் 60+"],r:out};
+  th+='<tr class="tot-row" style="font-weight:700"><th>'+tx("மொத்தம்")+'</th>'
+    +'<th class="col-grp-fam">'+tot.f+'</th>'
+    +'<th class="col-grp-liv">'+tot.l+'</th>'
+    +'<th class="col-grp-gender col-grp-gender-first">'+tot.male+'</th><th class="col-grp-gender">'+tot.female+'</th><th class="col-grp-gender col-grp-gender-last">'+tot.other+'</th>'
+    +'<th class="col-grp-age col-grp-age-first">'+tot.c+'</th><th class="col-grp-age">'+tot.ad+'</th><th class="col-grp-age col-grp-age-last">'+tot.s+'</th></tr></tbody></table></div>';
+  out.push([tx("மொத்தம்"),tot.f,tot.l,tot.male,tot.female,tot.other,tot.c,tot.ad,tot.s]);
+  X.anbi={h:[tx("அன்பியம்"),tx("குடும்பங்கள்"),tx("உயிருடன்"),tx("ஆண்"),tx("பெண்"),tx("மற்றவை"),tx("குழந்தைகள் 0-12"),tx("பெரியவர் 13-59"),tx("முதியோர் 60+")],r:out};
   $("dAnbi").innerHTML=h;
+  if($("dAnbiTable"))$("dAnbiTable").innerHTML=th;
 }
 
 function renderTrend(){
@@ -1603,16 +2337,54 @@ function cardMsg(head,link){return"வணக்கம்! "+head+" குடு�
 function waUrl(num,msg){return"https://wa.me/"+(num||"")+"?text="+encodeURIComponent(msg)}
 function smsUrl(num,msg){return"sms:"+(num?"+"+num:"")+"?&body="+encodeURIComponent(msg)}
 function fk(k,vHtml){return vHtml?'<div class="fk"><span class="k">'+esc(k)+'</span><span class="v">'+vHtml+'</span></div>':""}
-function cardHtml(c){   /* the card itself - used by the admin preview and by the public link */
-  var loc=String(c.loc||""),ms=c.members||[];
+function cardMatrixHtml(c, ms){
+  var h='<div class="wide fmatrix-wrap" style="margin-top:14px"><table class="fmatrix">'
+    +'<thead><tr>'
+    +'<th style="width:36px">#</th>'
+    +'<th>'+tx("முழு பெயர்")+'</th>'
+    +'<th>'+tx("உறவு முறை")+'</th>'
+    +'<th>'+tx("பாலினம்")+'</th>'
+    +'<th>'+tx("பிறந்த தேதி")+'</th>'
+    +'<th>'+tx("திருமுழுக்கு")+'</th>'
+    +'<th>'+tx("புது நன்மை")+'</th>'
+    +'<th>'+tx("உறுதி பூசுதல்")+'</th>'
+    +'<th>'+tx("திருமண நிலை")+'</th>'
+    +'</tr></thead><tbody>';
+  ms.forEach(function(m, i){
+    var dob=pd(m.dob),bDate=pd(m.bDate),cDate=pd(m.cDate),kDate=pd(m.kDate);
+    var bPlace=m.bPlace||"",cPlace=m.cPlace||"",kPlace=m.kPlace||"";
+    h+='<tr>'
+      +'<td><b>'+(i+1)+'</b></td>'
+      +'<td><b>'+esc(m.name||"")+'</b></td>'
+      +'<td>'+esc(relLabel(m.rel||(i===0?"Head":"")))+'</td>'
+      +'<td>'+esc(m.gender||"—")+'</td>'
+      +'<td>'+esc(dob?fd(dob):m.dob||"—")+'</td>'
+      +'<td>'+esc((bDate?fd(bDate):m.bDate||"")+(bPlace?" ("+bPlace+")":""))+(m.bDate||bPlace?"":"—")+'</td>'
+      +'<td>'+esc((cDate?fd(cDate):m.cDate||"")+(cPlace?" ("+cPlace+")":""))+(m.cDate||cPlace?"":"—")+'</td>'
+      +'<td>'+esc((kDate?fd(kDate):m.kDate||"")+(kPlace?" ("+kPlace+")":""))+(m.kDate||kPlace?"":"—")+'</td>'
+      +'<td>'+esc(m.marital||"—")+'</td>'
+      +'</tr>';
+  });
+  h+='</tbody></table></div>';
+  return h;
+}
+function cardHtml(c, viewMode){   /* the card itself - deceased members excluded */
+  var loc=String(c.loc||""),ms=(c.members||[]).filter(function(m){return m.status!==DEAD});
   var h='<div class="fcard"><div class="fch"><div class="fct">குடும்ப அட்டை</div><div class="fcs">'+esc($("hGate").textContent)+'</div>'+(c.ver==="Verified"?'<span class="fcv">✔ சரிபார்க்கப்பட்டது</span>':'')+'</div><div class="fcb">';
   h+=fk("குடும்பத் தலைவர்",esc(c.head))+fk("அன்பியம்",esc(c.anbiyam))+fk("அலைபேசி எண்",esc(c.phone))+fk("முகவரி",esc(c.addr))
     +fk("இருப்பிடம்",/^https?:\/\//i.test(loc)?'<a href="'+escA(loc)+'" target="_blank" rel="noopener">📍 Google Maps</a>':esc(loc))+fk("உறுப்பினர்கள்",String(ms.length));
-  ms.forEach(function(m,i){
-    h+='<div class="fm"><h3>'+(i+1)+'. '+esc(m.name||"")+(m.rel?' — '+esc(relLabel(m.rel)):(i===0?' — குடும்பத் தலைவர்':''))+'</h3>';
-    F.forEach(function(x){var v=m[x[0]];if(!v||x[0]==="name"||x[0]==="rel")return;if(x[2]==="date"){var d=pd(v);v=d?fd(d):v}h+=fk(x[1],esc(v))});
+  if(viewMode==="matrix"){
+    h+=cardMatrixHtml(c, ms);
+  }else{
+    h+='<div class="fcard-items">';
+    ms.forEach(function(m,i){
+      h+='<div class="fm"><h3>'+(i+1)+'. '+esc(m.name||"")+(m.rel?' — '+esc(relLabel(m.rel)):(i===0?' — குடும்பத் தலைவர்':''))+'</h3>';
+      F.forEach(function(x){var v=m[x[0]];if(!v||x[0]==="name"||x[0]==="rel")return;if(x[2]==="date"){var d=pd(v);v=d?fd(d):v}h+=fk(x[1],esc(v))});
+      h+='</div>';
+    });
     h+='</div>';
-  });
+    h+='<div class="fmatrix-print-only" style="display:none">'+cardMatrixHtml(c, ms)+'</div>';
+  }
   return h+'</div></div>';
 }
 function fcm(t,c){msgBox("fcMsg",t,c)}
@@ -1623,12 +2395,14 @@ function cardShow(j){   /* j = cardInfo / cardLink result: show the link (if one
   $("fcMake").textContent=has?"புதிய இணைப்பை உருவாக்கு":"இணைப்பை உருவாக்கு";
   if(has)$("fcLink").value=cardUrl(FC.id,j.key);
 }
+var FC={id:"",f:null,max:365,has:false,mode:"matrix"};
 async function openCard(id){
   var f=pageFams.find(function(r){return r.id===id});if(!f)return;
   var j=await call({action:"cardInfo",admin:adminPw,id:id});
   if(!(j&&j.ok)){aMsg(errText(j),"bad");return}
-  FC={id:id,f:f,max:j.maxDays||365,has:false};
-  $("fcCard").innerHTML=cardHtml(f);$("fcNum").value=f.phone||"";
+  FC={id:id,f:f,max:j.maxDays||365,has:false,mode:"matrix"};
+  $("fcCard").innerHTML=cardHtml(f,"matrix");$("fcNum").value=f.phone||"";
+  if($("fcTog"))$("fcTog").textContent=tx("📇 அட்டைப் பார்வை");
   $("fcDays").max=FC.max;$("fcDays").value=j.defDays||1;
   cardShow(j);
   fcm(j.exists?"இந்த இணைப்பு செல்லுபடியாகும் நாள்: "+untilText(j.until):(j.expired?"முந்தைய இணைப்பின் காலம் முடிந்துவிட்டது. புதிய இணைப்பை உருவாக்கவும்.":"செல்லுபடியாகும் நாட்களை உள்ளிட்டு இணைப்பை உருவாக்கவும்."),"ok");
@@ -1656,21 +2430,41 @@ $("fcCopy").onclick=function(){
   function fb(){$("fcLink").select();try{document.execCommand("copy");done()}catch(e){}}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,fb);else fb();
 };
-$("fcPrint").onclick=function(){document.body.classList.add("cardprint");window.print();document.body.classList.remove("cardprint")};
+$("fcPrint").onclick=function(){document.body.classList.remove("matrixprint");document.body.classList.add("cardprint");window.print();document.body.classList.remove("cardprint")};
+if($("fcPrintMatrix"))$("fcPrintMatrix").onclick=function(){document.body.classList.add("cardprint","matrixprint");window.print();document.body.classList.remove("cardprint","matrixprint")};
+if($("fcTog"))$("fcTog").onclick=function(){
+  if(!FC.f)return;
+  FC.mode=(FC.mode==="matrix"?"card":"matrix");
+  $("fcCard").innerHTML=cardHtml(FC.f,FC.mode);
+  $("fcTog").textContent=FC.mode==="matrix"?tx("📇 அட்டைப் பார்வை"):tx("📊 Matrix பார்வை");
+};
 $("fcMake").onclick=makeCard;
 $("fcDays").onkeydown=function(e){if(e.key==="Enter")makeCard()};
 $("fcClose").onclick=closeCard;
 $("fcm").onclick=function(e){if(e.target===this)closeCard()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fcm").classList.contains("on"))closeCard()});
-window.addEventListener("afterprint",function(){document.body.classList.remove("cardprint")});
-$("cvPrint").onclick=function(){window.print()};
+window.addEventListener("afterprint",function(){document.body.classList.remove("cardprint","matrixprint")});
+var CV_DATA=null,CV_MODE="matrix";
+$("cvPrint").onclick=function(){document.body.classList.remove("matrixprint");window.print()};
+if($("cvPrintMatrix"))$("cvPrintMatrix").onclick=function(){document.body.classList.add("matrixprint");window.print();document.body.classList.remove("matrixprint")};
+if($("cvTog"))$("cvTog").onclick=function(){
+  if(!CV_DATA)return;
+  CV_MODE=(CV_MODE==="matrix"?"card":"matrix");
+  $("cvBody").innerHTML=cardHtml(CV_DATA,CV_MODE)+(CV_DATA.until?'<p class="mut noprint" style="margin:10px 0 0">இந்த இணைப்பு செல்லுபடியாகும் நாள்: '+esc(untilText(CV_DATA.until))+'. அதற்குள் அச்சிட்டு அல்லது PDF ஆகச் சேமித்துக் கொள்ளவும்.</p>':'');
+  $("cvTog").textContent=CV_MODE==="matrix"?tx("📇 அட்டைப் பார்வை"):tx("📊 Matrix பார்வை");
+};
 function cardBoot(){   /* a family opened its card link: show ONLY the card (no login) */
   var m=/^#card=([a-z0-9]+)\.([a-f0-9]{32})$/.exec(location.hash);if(!m)return false;
   ["hGate","hMain","subMain","gate","app","vA"].forEach(function(i){var e=$(i);if(e)e.classList.add("hide")});
   document.body.classList.remove("gateMode");$("cardView").classList.remove("hide");
   $("cvBody").innerHTML='<p class="mut">சரிபார்க்கிறது…</p>';
   call({action:"cardGet",id:m[1],key:m[2]}).then(function(j){
-    $("cvBody").innerHTML=(j&&j.ok)?cardHtml(j.card)+(j.until?'<p class="mut noprint" style="margin:10px 0 0">இந்த இணைப்பு செல்லுபடியாகும் நாள்: '+esc(untilText(j.until))+'. அதற்குள் அச்சிட்டு அல்லது PDF ஆகச் சேமித்துக் கொள்ளவும்.</p>':''):'<p class="msg bad">'+esc(j&&j.error==="network"?errText(j):j&&j.error==="expired"?"இந்த இணைப்பின் காலம் முடிந்துவிட்டது. புதிய இணைப்புக்கு உங்கள் தன்னார்வலரை அல்லது பங்கு அலுவலகத்தை அணுகவும்.":"இணைப்பு செல்லாது அல்லது புதுப்பிக்கப்பட்டுள்ளது.")+'</p>';
+    if(j&&j.ok){
+      CV_DATA=j.card;CV_DATA.until=j.until;CV_MODE="card";
+      $("cvBody").innerHTML=cardHtml(j.card,CV_MODE)+(j.until?'<p class="mut noprint" style="margin:10px 0 0">இந்த இணைப்பு செல்லுபடியாகும் நாள்: '+esc(untilText(j.until))+'. அதற்குள் அச்சிட்டு அல்லது PDF ஆகச் சேமித்துக் கொள்ளவும்.</p>':'');
+    }else{
+      $("cvBody").innerHTML='<p class="msg bad">'+esc(j&&j.error==="network"?errText(j):j&&j.error==="expired"?"இந்த இணைப்பின் காலம் முடிந்துவிட்டது. புதிய இணைப்புக்கு உங்கள் தன்னார்வலரை அல்லது பங்கு அலுவலகத்தை அணுகவும்.":"இணைப்பு செல்லாது அல்லது புதுப்பிக்கப்பட்டுள்ளது.")+'</p>';
+    }
   });
   return true;
 }
@@ -1688,11 +2482,14 @@ var EX={ /* whole-text matches (short words, data values, table headers) */
 "மொத்த உறுப்பினர்கள்":"Total members","இறந்தவர்கள்":"Deceased","ஆண் (உயிருடன்)":"Male (living)","பெண் (உயிருடன்)":"Female (living)","புதிய குடும்பங்கள் (30 நாள்)":"New families (30 days)",
 "சராசரி உறுப்பினர் / குடும்பம்":"Avg. members / family","அலைபேசி உள்ள குடும்பங்கள்":"Families with a phone number",
 "குழந்தைகள் 0–12":"Children 0–12","குழந்தைகள் 0-12":"Children 0-12","முதியோர் 60+":"Seniors 60+","முதியோர் 60+ ":"Seniors 60+",
+"பெரியவர் 13–59":"Adults 13–59","பெரியவர் 13-59":"Adults 13-59","பாலினம்":"Gender","வயது":"Age","வயதுப் பிரிவு":"Age Group",
+"Matrix அச்சிடு":"Print Matrix","Matrix பார்வை":"Matrix View","🖨 Matrix அச்சிடு":"🖨 Print Matrix","📊 Matrix பார்வை":"📊 Matrix View","📇 அட்டைப் பார்வை":"📇 Card View","அட்டைப் பார்வை":"Card View",
 "குழந்தைகள் (0–12)":"Children (0–12)","இளைஞர் (13–25)":"Youth (13–25)","பெரியவர் (26–59)":"Adults (26–59)","முதியோர் (60+)":"Seniors (60+)","பிறந்த தேதி இல்லை":"No date of birth",
 "திருமணமாகாதவர்":"Unmarried","திருமணமானவர்":"Married","விதவை / மனைவியை இழந்தவர்":"Widow / Widower","துறவறம்":"Religious life",
 "திருமுழுக்கு":"Baptism","புது நன்மை":"First Communion","உறுதி பூசுதல்":"Confirmation",
 "தோமையார் அன்பியம்":"St. Thomas Anbiyam","சவேரியார் அன்பியம்":"St. Xavier Anbiyam","சின்னப்பர் அன்பியம்":"St. Paul Anbiyam","அன்னை தெரசாள் அன்பியம்":"Mother Teresa Anbiyam",
-"பாத்திமா அன்னை அன்பியம்":"Our Lady of Fatima Anbiyam","திரு இருதய ஆண்டவர் அன்பியம்":"Sacred Heart Anbiyam","சகாய அன்னை அன்பியம்":"Our Lady of Perpetual Help Anbiyam","இம்மானுவேல் அன்பியம்":"Emmanuel Anbiyam"
+"பாத்திமா அன்னை அன்பியம்":"Our Lady of Fatima Anbiyam","திரு இருதய ஆண்டவர் அன்பியம்":"Sacred Heart Anbiyam","சகாய அன்னை அன்பியம்":"Our Lady of Perpetual Help Anbiyam","இம்மானுவேல் அன்பியம்":"Emmanuel Anbiyam",
+"அன்பியம் சுருக்க அட்டவணை":"Anbiyam Summary Matrix","அன்பியம் அட்டவணை":"Anbiyam Matrix"
 };
 var PH=[ /* phrases inside longer text */
 ["பங்குக் குடும்பத் தகவல் பதிவு","Parish Family Information Form"],
@@ -1757,7 +2554,8 @@ var PH=[ /* phrases inside longer text */
 /* dashboard */
 ["வடிகட்டி:","Filter:"],["அன்பியம் வரைபடம் அனைத்து அன்பியங்களையும் காட்டும்; மற்ற பகுதிகள் இந்த அன்பியத்திற்கு மட்டும்.","the Anbiyam chart shows all anbiyams; the other sections show only this one."],
 ["எல்லா அன்பியங்களும்","All anbiyams"],["புதுப்பிக்கப்பட்ட நேரம்:","Last updated:"],
-["நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).","Blue = members, gold = families. Tap an anbiyam to filter (tap again to clear)."],
+["அன்பியம் சுருக்க அட்டவணை","Anbiyam Summary Matrix"],["வயதுப் பிரிவு","Age Group"],
+["நீலம் = உயிருடன் உள்ள உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).","Blue = living members (deceased excluded), gold = families. Tap an anbiyam to filter (tap again to clear)."],
 ["புதிய குடும்பப் பதிவுகள் (கடந்த 12 மாதம்)","New family records (last 12 months)"],["பதிவு தேதி தரவு இல்லை.","No registration date data."],
 ["குடும்ப அளவு (உறுப்பினர் எண்ணிக்கை)","Family size (number of members)"],
 ["உயிருடன் உள்ளவர்கள் மட்டும்:","Living members only:"],["வயது – பாலினம் (10 ஆண்டு இடைவெளி)","Age – gender (10-year bands)"],
@@ -2310,7 +3108,7 @@ async function vContrib(sel){
 $("vList").addEventListener("change",function(e){var s=e.target.closest("select[data-vct]");if(s)vContrib(s)});
 /* error texts for the new module */
 function ctOpts(cur){return[["None",TX("அணுகல் இல்லை","No access")],["Entry",TX("பணம் பெறுதல் மட்டும்","Receive payments only")],["Manager",TX("பணம் பெறுதல் + அறிக்கைகள் + ரத்து","Receive payments + reports + cancel")]].map(function(x){return'<option value="'+x[0]+'"'+(cur===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join("")}
-TX("பங்களிப்புகள் அணுகல்","Contributions access");TX("WhatsApp எண்","WhatsApp number");TX("💰 பங்களிப்புகள்","💰 Contributions");TX("அச்சிடு / PDF","Print / PDF");TX("மூடு","Close");
+TX("பங்களிப்புகள்","Contributions");TX("பங்களிப்புகள் அணுகல்","Contributions access");TX("WhatsApp எண்","WhatsApp number");TX("💰 பங்களிப்புகள்","💰 Contributions");TX("அச்சிடு / PDF","Print / PDF");TX("மூடு","Close");
 $("vCt").innerHTML=ctOpts("None");
 
 TX("அட்டவணைப் பார்வை","Sheet view");TX("✔ சரிபார்ப்பு","✔ Verification");TX("சரிபார்ப்பு ஒதுக்கீடு","Verification assignment");TX("சேமித்து 'சரிபார்க்கப்பட்டது' எனக் குறி","Save and mark as Verified");TX("பதிவு வரலாறு","Record history");TX("🕘 வரலாறு","🕘 History");
@@ -2321,6 +3119,33 @@ TX("அட்டவணைப் பார்வை","Sheet view");TX("✔ சர
  ["குடும்பத் தலைவருடன் உறவு முறை","Relationship to head"],["அன்பியம்","Anbiyam"],["குடும்பத் தலைவர்","Head of family"],["அலைபேசி எண்","Mobile number"],["முகவரி","Address"],["இருப்பிடம்","Location"],["அன்பியம் ID","Anbiyam ID"],
  ["ஆண்","Male"],["பெண்","Female"],["மற்றவை","Other"],["உயிருடன்","Living"],["இறந்தவர்","Deceased"],["திருமணமாகாதவர்","Unmarried"],["திருமணமானவர்","Married"],["விதவை / மனைவியை இழந்தவர்","Widowed"],["துறவறம்","Religious life"]
 ].forEach(function(p){TX(p[0],p[1])});
+/* password fields: masked text inputs (so the browser never offers to save them) with a show / hide eye */
+(function(){
+  var native=!(window.CSS&&CSS.supports&&(CSS.supports("-webkit-text-security","disc")||CSS.supports("text-security","disc")));
+  Array.prototype.forEach.call(document.querySelectorAll("input.pw"),function(inp){
+    var w=document.createElement("div");w.className="pwwrap";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+    if(native)inp.type="password";
+    var b=document.createElement("button");b.type="button";b.className="pweye noprint";b.textContent="👁";b.setAttribute("aria-label","Show / hide password");b.setAttribute("aria-pressed","false");
+    b.onclick=function(){
+      var show=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",show?"true":"false");b.style.opacity=show?"1":".55";
+      if(native)inp.type=show?"text":"password";else inp.classList.toggle("show",show);
+    };
+    w.appendChild(b);
+  });
+})();
+/* auto-logout after 10 minutes without activity */
+(function(){
+  var IDLE=10*60*1000,last=Date.now();
+  function touch(){last=Date.now()}
+  ["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(function(e){document.addEventListener(e,touch,{passive:true,capture:true})});
+  function chk(){
+    if(Date.now()-last<IDLE)return;
+    if(adminPw){adminLogout();touch();aMsg("");gm("10 நிமிடம் செயல்பாடு இல்லாததால் தானாக வெளியேற்றப்பட்டது.","bad")}
+    else if(SESSION){volLogout("");touch();gm("10 நிமிடம் செயல்பாடு இல்லாததால் தானாக வெளியேற்றப்பட்டது.","bad")}
+    else touch();
+  }
+  setInterval(chk,15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+})();
 addMember();renderList();setLang(LANG);if(!cardBoot())boot();
 </script>
 </body>
